@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Ticket } from "../models/ticket-model"; // Service with DI
+import { Ticket , NewTicket } from "../models/ticket-model"; // Service with DI
 
 @Injectable({
 providedIn: "root",
@@ -150,5 +150,18 @@ private tickets: Ticket[] = [
     
     getById(id: number): Ticket | undefined {
     return this.tickets.find(ticket => ticket.id === id);
+  }
+
+  createTicket(input: NewTicket): Ticket {
+    const ticketJadid: Ticket = {
+      ...input,
+      id: Math.max(0, ...this.tickets.map(ticket => ticket.id)) + 1,
+     status: "open",
+     createdAt: new Date(),
+  };
+
+    this.tickets.push(ticketJadid);
+    return ticketJadid;
+
   }
 }

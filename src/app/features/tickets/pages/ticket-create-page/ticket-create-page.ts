@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+import { Component, inject } from '@angular/core';
+import { Router } from '@angular/router';
 import { TicketPriority } from "../../models/ticket-model";
 import {FormControl,FormGroup,ReactiveFormsModule,Validators,} from "@angular/forms";
+import { TicketService } from '../../services/ticket-service';
 
 
 @Component({
@@ -11,6 +13,8 @@ import {FormControl,FormGroup,ReactiveFormsModule,Validators,} from "@angular/fo
 })
 export class TicketCreatePage {
   formSubmitted = false; //کاربر فرم رو ارسال کرده یا نه
+  private ticketService = inject(TicketService);
+  private router = inject(Router);
 
   form = new FormGroup({
     title: new FormControl("", {
@@ -37,6 +41,12 @@ export class TicketCreatePage {
     if (this.form.invalid) {
       return;
     }
-  }
+
+  const createdTicket = this.ticketService.createTicket(
+    this.form.getRawValue(),
+  );
+
+  this.router.navigate(["/tickets", createdTicket.id]);
+}
 
 }
