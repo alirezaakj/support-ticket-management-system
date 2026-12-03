@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Ticket } from "./ticket-model"; // Service with DI
+import { Ticket } from "../models/ticket-model"; // Service with DI
 
 @Injectable({
 providedIn: "root",
