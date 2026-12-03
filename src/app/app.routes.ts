@@ -4,7 +4,7 @@ import { AppLayout } from "./layout/app-layout";
 import { TicketsPage } from "./features/tickets/pages/tickets-page/tickets-page";
 import { NotFoundPage } from "./features/not-found/not-found-page/not-found-page";
 import { TicketDetailPage } from "./features/tickets/pages/ticket-detail-page/ticket-detail-page";
-
+import { TicketCreatePage } from "./features/tickets/pages/ticket-create-page/ticket-create-page";
 
 export const routes: Routes = [
   {
@@ -19,6 +19,10 @@ export const routes: Routes = [
       {
         path: "dashboard",
         component: DashboardPage,
+      },
+      {
+        path: "tickets/new",
+        component: TicketCreatePage,
       },
       {
         path: "tickets/:id",

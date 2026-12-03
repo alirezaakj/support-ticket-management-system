@@ -1,0 +1,37 @@
+<h2>ثبت درخواست پشتیبانی</h2>
+
+<form [formGroup]="form" (ngSubmit)="onSubmitForm()">
+  <label for="title">عنوان</label>
+  <input id="title" type="text" formControlName="title" />
+
+  @if (form.controls.title.invalid && (form.controls.title.touched || formSubmitted)) {
+    <small>عنوان الزامی است و باید حداقل ۵ کاراکتر داشته باشد</small>
+  }
+
+  <label for="description">توضیحات</label>
+  <textarea id="description" formControlName="description"></textarea>
+
+  @if (form.controls.description.invalid && (form.controls.description.touched || formSubmitted)) {
+    <small>توضیحات الزامی است و باید حداقل ۱۰ کاراکتر داشته باشد</small>
+  }
+
+  <label for="requesterName">نام درخواست‌دهنده</label>
+  <input id="requesterName" type="text" formControlName="requesterName" />
+
+  @if (form.controls.requesterName.invalid && (form.controls.requesterName.touched || formSubmitted)) {
+    <small>نام درخواست‌دهنده را وارد کن</small>
+  }
+
+  <label for="priority">اولویت</label>
+  <select id="priority" formControlName="priority">
+    <option value="low">پایین</option>
+    <option value="medium">متوسط</option>
+    <option value="high">بالا</option>
+  </select>
+
+  <button type="submit">بررسی فرم</button>
+</form>
+
+@if (formSubmitted && form.valid) {
+  <p>فرم معتبر است و آمادهٔ ثبت است</p>
+}
