@@ -1,11 +1,9 @@
-import { Component } from '@angular/core';
+import { Component } from "@angular/core";
 
 @Component({
-  selector: 'app-dashboard-page',
-  imports: [],
-  templateUrl: './dashboard-page.html',
-  styleUrl: './dashboard-page.css',
+  selector: "app-dashboard-page",
+  standalone: true,
+  templateUrl: "./dashboard-page.html",
+  styleUrl: "./dashboard-page.css",
 })
-export class DashboardPage {
-
-}
+export class DashboardPage {}

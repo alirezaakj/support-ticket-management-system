@@ -1,1 +1,12 @@
-<p>ticket-detail-page works!</p>
+@if (ticket) {
+  <article>
+    <h2>{{ ticket.title }}</h2>
+    <p>توضیحات: {{ ticket.description }}</p>
+    <p>درخواست‌دهنده: {{ ticket.requesterName }}</p>
+    <p>وضعیت: {{ ticket.status }}</p>
+    <p>اولویت: {{ ticket.priority }}</p>
+    <p>تاریخ ثبت: {{ ticket.createdAt | date:"yyyy/MM/dd" }}</p>
+  </article>
+} @else {
+  <p>درخواست پیدا نشد</p>
+}
