@@ -5,4 +5,4 @@ import { Component } from "@angular/core";
   standalone: true,
   templateUrl: "./not-found-page.html",
 })
-export class DashboardPage {}
+export class NotFoundPage {}
