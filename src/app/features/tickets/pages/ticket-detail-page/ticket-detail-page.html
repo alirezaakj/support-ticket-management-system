@@ -6,6 +6,28 @@
     <p>وضعیت: {{ ticket.status }}</p>
     <p>اولویت: {{ ticket.priority }}</p>
     <p>تاریخ ثبت: {{ ticket.createdAt | date:"yyyy/MM/dd" }}</p>
+    
+    <form [formGroup]="form" (ngSubmit)="saveChanges()">
+  <label for="status">وضعیت</label>
+  <select id="status" formControlName="status">
+    <option value="open">باز</option>
+    <option value="in-progress">در حال رسیدگی</option>
+    <option value="closed">بسته</option>
+  </select>
+
+  <label for="priority">اولویت</label>
+  <select id="priority" formControlName="priority">
+    <option value="low">پایین</option>
+    <option value="medium">متوسط</option>
+    <option value="high">بالا</option>
+  </select>
+
+  <button type="submit">ذخیره تغییرات</button>
+</form>
+
+@if (saved) {
+  <p>تغییرات ذخیره شد.</p>
+}
   </article>
 } @else {
   <p>درخواست پیدا نشد</p>

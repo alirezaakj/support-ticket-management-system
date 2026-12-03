@@ -1,9 +1,35 @@
 <h2>فهرست درخواست‌های پشتیبانی</h2>
 <a routerLink="/tickets/new">ثبت درخواست جدید</a>
 
-@if (tickets.length > 0) {
+<div>
+  <label for="statusFilter">فیلتر وضعیت</label>
+  <select
+    id="statusFilter"
+    [value]="statusFilter"
+    (change)="changeStatusFilter($event)"
+  >
+    <option value="all">همهٔ وضعیت‌ها</option>
+    <option value="open">باز</option>
+    <option value="in-progress">در حال رسیدگی</option>
+    <option value="closed">بسته</option>
+  </select>
+
+  <label for="priorityFilter">فیلتر اولویت</label>
+  <select
+    id="priorityFilter"
+    [value]="priorityFilter"
+    (change)="changePriorityFilter($event)"
+  >
+    <option value="all">همهٔ اولویت‌ها</option>
+    <option value="low">پایین</option>
+    <option value="medium">متوسط</option>
+    <option value="high">بالا</option>
+  </select>
+</div>
+
+@if (filteredTickets.length > 0) {
   <section>
-    @for (ticket of tickets; track ticket.id) {
+    @for (ticket of filteredTickets; track ticket.id) {
       <article>
         <h3>{{ ticket.title }}</h3>
         <p>درخواست‌دهنده: {{ ticket.requesterName }}</p>
@@ -15,5 +41,5 @@
     }
   </section>
 } @else {
-  <p>درخواستی برای نمایش وجود ندارد</p>
+  <p>با این فیلترها درخواستی پیدا نشد.</p>
 }

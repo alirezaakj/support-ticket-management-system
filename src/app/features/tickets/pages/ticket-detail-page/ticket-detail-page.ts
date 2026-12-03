@@ -1,14 +1,14 @@
-import { DatePipe } from "@angular/common";
+import { DatePipe, } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
 import { Ticket, TicketPriority, TicketStatus } from "../../models/ticket-model";
 import { TicketService } from "../../services/ticket-service";
-import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
+import { FormControl, FormGroup , ReactiveFormsModule} from "@angular/forms";
 
 @Component({
   selector: "app-ticket-detail-page",
   standalone: true,
-  imports: [DatePipe],
+  imports: [DatePipe, ReactiveFormsModule],
   templateUrl: "./ticket-detail-page.html",
   styleUrl: "./ticket-detail-page.css",
 })
