@@ -1,5 +1,5 @@
 import { Injectable } from "@angular/core";
-import { Ticket , NewTicket } from "../models/ticket-model"; // Service with DI
+import { Ticket , NewTicket, TicketChanges } from "../models/ticket-model"; // Service with DI
 
 @Injectable({
 providedIn: "root",
@@ -164,4 +164,17 @@ private tickets: Ticket[] = [
     return ticketJadid;
 
   }
+
+  updateTicket(id: number, changes: TicketChanges): Ticket | undefined {
+  const ticket = this.tickets.find(item => item.id === id);
+
+  if (!ticket) {
+    return undefined;
+  }
+
+  ticket.status = changes.status;
+  ticket.priority = changes.priority;
+
+  return ticket;
+}
 }

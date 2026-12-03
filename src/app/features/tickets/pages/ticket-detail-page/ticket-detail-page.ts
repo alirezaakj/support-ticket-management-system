@@ -1,8 +1,9 @@
 import { DatePipe } from "@angular/common";
 import { Component, inject } from "@angular/core";
 import { ActivatedRoute } from "@angular/router";
-import { Ticket } from "../../models/ticket-model";
+import { Ticket, TicketPriority, TicketStatus } from "../../models/ticket-model";
 import { TicketService } from "../../services/ticket-service";
+import { FormControl, FormGroup, ReactiveFormsModule } from "@angular/forms";
 
 @Component({
   selector: "app-ticket-detail-page",
@@ -18,4 +19,23 @@ export class TicketDetailPage {
   ticket: Ticket | undefined = this.ticketService.getById(
     Number(this.route.snapshot.paramMap.get("id")),
   );
+  saved = false;
+
+  form = new FormGroup({
+  status: new FormControl<TicketStatus>(this.ticket?.status ?? "open", {
+    nonNullable: true,
+  }),
+  priority: new FormControl<TicketPriority>(this.ticket?.priority ?? "medium", {
+    nonNullable: true,
+  }),
+});
+
+ saveChanges(): void {
+  if (!this.ticket) {
+    return;
+  }
+
+  this.ticketService.updateTicket(this.ticket.id, this.form.getRawValue());
+  this.saved = true;
+}
 }
