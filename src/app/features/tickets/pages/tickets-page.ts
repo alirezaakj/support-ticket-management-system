@@ -1,8 +1,14 @@
-import { Component } from "@angular/core";
+import { Component, inject } from '@angular/core';
+import { DatePipe } from '@angular/common';
+import { TicketService } from '../ticket-service';
 
 @Component({
-  selector: "app-tickets-page",
+  selector: 'app-tickets-page',
   standalone: true,
-  templateUrl: "./tickets-page.html",
+  imports: [DatePipe],
+  templateUrl: './tickets-page.html',
 })
-export class TicketsPage {}
+export class TicketsPage {
+  private ticketService = inject(TicketService);
+  tickets = this.ticketService.getAllTick();
+}
