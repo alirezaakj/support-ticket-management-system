@@ -14,3 +14,16 @@ body {
 * {
   box-sizing: border-box;
 }
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+mat-select:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+mat-select:focus-visible {
+  outline: 3px solid #005fcc;
+  outline-offset: 3px;
+}
