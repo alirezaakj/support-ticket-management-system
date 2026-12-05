@@ -1,6 +1,6 @@
 import { Routes } from "@angular/router";
 import { DashboardPage } from "./features/dashboard/pages/dashboard-page/dashboard-page";
-import { AppLayout } from "./layout/app-layout";
+import { AppLayout } from "./layout/app-layout/app-layout";
 import { TicketsPage } from "./features/tickets/pages/tickets-page/tickets-page";
 import { NotFoundPage } from "./features/not-found/not-found-page/not-found-page";
 import { TicketDetailPage } from "./features/tickets/pages/ticket-detail-page/ticket-detail-page";

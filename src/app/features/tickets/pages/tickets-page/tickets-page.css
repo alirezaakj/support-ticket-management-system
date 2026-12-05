@@ -1,0 +1,44 @@
+ :host {
+  display: block;
+}
+
+h2 {
+  margin: 0 0 20px;
+  color: #173b63;
+  font-size: 1.6rem;
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 20px 0 24px;
+}
+
+.filters mat-form-field {
+  width: 230px;
+}
+
+.ticket-list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.ticket-list mat-card {
+  min-height: 230px;
+  border: 1px solid #e1e7f0;
+  border-radius: 14px;
+  background-color: #ffffff;
+  box-shadow: 0 4px 14px rgb(20 45 80 / 7%);
+}
+
+.ticket-list mat-card-content {
+  padding-top: 12px;
+  line-height: 1.8;
+  color: #475467;
+}
+
+.ticket-list mat-card-actions {
+  padding: 0 16px 12px;
+}

@@ -1,5 +1,5 @@
 import { Component, inject } from '@angular/core';
-import { Router, RouterLink } from '@angular/router';
+import { Router} from '@angular/router';
 import { TicketPriority } from "../../models/ticket-model";
 import {FormControl,FormGroup,ReactiveFormsModule,Validators,} from "@angular/forms";
 import { TicketService } from '../../services/ticket-service';

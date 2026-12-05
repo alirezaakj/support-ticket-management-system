@@ -4,7 +4,7 @@
   <a mat-flat-button routerLink="/tickets/new">ثبت درخواست جدید</a>
 }
 
-<div>
+<div class="filters">
   <mat-form-field appearance="outline">
     <mat-label>فیلتر وضعیت</mat-label>
     <mat-select
@@ -33,7 +33,8 @@
 </div>
 
 @if (filteredTickets.length > 0) {
-  <section>
+  <section class="ticket-list">
+    
     @for (ticket of filteredTickets; track ticket.id) {
       <mat-card>
         <mat-card-header>
