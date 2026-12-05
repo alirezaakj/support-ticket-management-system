@@ -3,11 +3,15 @@ import { Router } from '@angular/router';
 import { TicketPriority } from "../../models/ticket-model";
 import {FormControl,FormGroup,ReactiveFormsModule,Validators,} from "@angular/forms";
 import { TicketService } from '../../services/ticket-service';
+import { MatButtonModule } from "@angular/material/button";
+import { MatFormFieldModule} from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatSelectModule } from "@angular/material/select";
 
 
 @Component({
   selector: 'app-ticket-create-page',
-  imports: [ReactiveFormsModule],
+  imports: [ReactiveFormsModule, MatButtonModule, MatFormFieldModule,MatInputModule, MatSelectModule],
   templateUrl: './ticket-create-page.html',
   styleUrl: './ticket-create-page.css',
 })
