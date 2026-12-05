@@ -1,0 +1,99 @@
+<section class="page-heading" dir="rtl">
+  <div>
+    <p class="eyebrow">مدیریت دسترسی‌ها</p>
+    <h1>کاربران سامانه</h1>
+    <p class="subtitle">حساب‌های کاربری، نقش‌ها و درخواست‌های مرتبط را مدیریت کنید.</p>
+  </div>
+  <button mat-flat-button type="button" (click)="showForm = !showForm">
+    {{ showForm ? "بستن فرم" : "+ افزودن کاربر" }}
+  </button>
+</section>
+
+@if (successMessage) {
+  <p class="notice success" role="status">{{ successMessage }}</p>
+}
+
+@if (showForm) {
+  <section class="user-form-panel" dir="rtl">
+    <h2>حساب جدید</h2>
+    <form [formGroup]="form" (ngSubmit)="addUser()">
+      <mat-form-field appearance="outline">
+        <mat-label>نام و نام خانوادگی</mat-label>
+        <input matInput formControlName="fullName" />
+        @if (form.controls.fullName.touched && form.controls.fullName.invalid) {
+          <mat-error>نام باید حداقل دو نویسه داشته باشد.</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>ایمیل</mat-label>
+        <input matInput type="email" formControlName="email" />
+        @if (form.controls.email.touched && form.controls.email.invalid) {
+          <mat-error>ایمیل معتبر وارد کنید.</mat-error>
+        }
+      </mat-form-field>
+      <mat-form-field appearance="outline">
+        <mat-label>نقش</mat-label>
+        <mat-select formControlName="role">
+          <mat-option value="employee">کارمند</mat-option>
+          <mat-option value="support">کارشناس پشتیبانی</mat-option>
+        </mat-select>
+      </mat-form-field>
+      <p class="password-hint">رمز موقت برای ورود: <strong>{{ userService.initialPasswordForNewUsers }}</strong></p>
+      @if (errorMessage) {
+        <p class="notice error" role="alert">{{ errorMessage }}</p>
+      }
+      <button mat-flat-button type="submit">ثبت کاربر</button>
+    </form>
+  </section>
+}
+
+<section class="users-panel" dir="rtl">
+  <div class="table-heading">
+    <div>
+      <h2>فهرست کاربران</h2>
+      <p>{{ filteredUsers.length }} حساب</p>
+    </div>
+    <mat-form-field appearance="outline" class="search-field">
+      <mat-label>جست‌وجو بر اساس نام، ایمیل یا نقش</mat-label>
+      <input matInput [value]="search" (input)="search = $any($event.target).value" />
+    </mat-form-field>
+  </div>
+
+  <div class="table-scroll">
+    <table>
+      <thead>
+        <tr><th>نام</th><th>ایمیل</th><th>نقش</th><th>تیکت‌ها</th><th>عملیات</th></tr>
+      </thead>
+      <tbody>
+        @for (user of filteredUsers; track user.id) {
+          <tr>
+            <td><strong>{{ user.fullName }}</strong></td>
+            <td dir="ltr">{{ user.email }}</td>
+            <td><span class="role-badge" [class.support]="user.role === 'support'">{{ roleLabel(user.role) }}</span></td>
+            <td>{{ userTicketCount(user) }}</td>
+            <td class="actions">
+              <button mat-button type="button" (click)="expandedUserId = expandedUserId === user.id ? null : user.id">
+                {{ expandedUserId === user.id ? "بستن آمار" : "مشاهدهٔ آمار" }}
+              </button>
+              @if (user.role !== "manager") {
+                <button mat-button class="delete-button" type="button" (click)="deleteUser(user)">حذف</button>
+              }
+            </td>
+          </tr>
+          @if (expandedUserId === user.id) {
+            <tr class="details-row">
+              <td colspan="5">
+                <div class="user-stats">
+                  <span><strong>{{ userTicketCount(user) }}</strong> کل تیکت‌های مرتبط</span>
+                  <span><strong>{{ userOpenTicketCount(user) }}</strong> تیکت باز یا در حال رسیدگی</span>
+                </div>
+              </td>
+            </tr>
+          }
+        } @empty {
+          <tr><td class="empty-cell" colspan="5">کاربری با این عبارت پیدا نشد.</td></tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

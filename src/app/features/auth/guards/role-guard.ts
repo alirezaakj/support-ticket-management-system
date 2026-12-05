@@ -1,28 +1,27 @@
 import { inject } from "@angular/core";
-import { CanActivateFn} from "@angular/router";
-import { UserRoleService } from "../services/user-role-service";
-import { Router } from "@angular/router";
+import { CanActivateFn, Router } from "@angular/router";
+import { UserRole, UserRoleService } from "../services/user-role-service";
 
-export const ManagerGuard: CanActivateFn = () => {
-
-  const userRoleService = inject(UserRoleService);
+export const AuthGuard: CanActivateFn = (_route, state) => {
+  const users = inject(UserRoleService);
   const router = inject(Router);
-
-  if (userRoleService.currentRole === "manager") {
-    return true;
-  }
-
-  return router.createUrlTree(["/tickets"]);
+  return users.currentUser ? true : router.createUrlTree(["/login"], { queryParams: { returnUrl: state.url } });
 };
 
 export const EmployeeGuard: CanActivateFn = () => {
-
-  const userRoleService = inject(UserRoleService);
+  const users = inject(UserRoleService);
   const router = inject(Router);
+  return users.currentRole === "employee" ? true : router.createUrlTree(["/dashboard"]);
+};
 
-  if (userRoleService.currentRole === "employee") {
-    return true;
-  }
+export const ManagerGuard: CanActivateFn = () => {
+  const users = inject(UserRoleService);
+  const router = inject(Router);
+  return users.currentRole === "manager" ? true : router.createUrlTree(["/dashboard"]);
+};
 
-  return router.createUrlTree(["/tickets"]);
+export const RoleGuard = (roles: UserRole[]): CanActivateFn => () => {
+  const users = inject(UserRoleService);
+  const router = inject(Router);
+  return users.currentRole !== null && roles.includes(users.currentRole) ? true : router.createUrlTree(["/dashboard"]);
 };

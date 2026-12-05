@@ -1,18 +1,28 @@
-//وضعیت تیکت ها
-export type TicketStatus = "open" | "in-progress" | "closed";
-//اولویت تیکت ها
+export type TicketStatus = "open" | "in-progress" | "waiting-for-user" | "closed";
 export type TicketPriority = "low" | "medium" | "high";
-//نوع تیکت ها
-export type NewTicket = Omit<Ticket, "id" | "status" | "createdAt">;
-//موقع ادیت تیکت فقط وضعیت و اولویت قابل تغییر باشن
-export type TicketChanges = Pick<Ticket, "status" | "priority">;
 
 export interface Ticket {
-    id: number;
-    title: string;
-    description: string;
-    requesterName: string;
-    status: TicketStatus;
-    priority: TicketPriority;
-    createdAt: Date;
+  id: number;
+  title: string;
+  description: string;
+  requesterName: string;
+  createdByUserId: string;
+  assignedToUserId: string | null;
+  status: TicketStatus;
+  priority: TicketPriority;
+  createdAt: Date;
+  updatedAt: Date;
+}
+
+export type NewTicket = Pick<Ticket, "title" | "description" | "priority" | "requesterName" | "createdByUserId">;
+export type TicketChanges = Partial<Pick<Ticket, "status" | "priority" | "assignedToUserId">>;
+
+export interface TicketMessage {
+  id: number;
+  ticketId: number;
+  senderUserId: string;
+  senderName: string;
+  senderRole: "employee" | "support" | "manager";
+  text: string;
+  createdAt: Date;
 }

@@ -1,24 +1,38 @@
-<h2>داشبورد پشتیبانی</h2>
-<p>نمای کلی درخواست‌های پشتیبانی</p>
+<section class="dashboard-page" dir="rtl">
+  <div class="welcome-panel">
+    <div>
+      <p class="eyebrow">سلام {{ userService.currentUser?.fullName }}</p>
+      <h1>{{ roleTitle }}</h1>
+      <p>{{ description }}</p>
+    </div>
+    <div class="welcome-actions">
+      @if (userService.currentRole === "employee") {
+        <a mat-flat-button routerLink="/tickets/new">ثبت درخواست جدید</a>
+      }
+      <a mat-stroked-button routerLink="/tickets">مشاهدهٔ درخواست‌ها</a>
+      @if (userService.currentRole === "manager") {
+        <a mat-button routerLink="/users">مدیریت کاربران</a>
+      }
+    </div>
+  </div>
 
-<section>
-  <article>
-    <h3>کل درخواست‌ها</h3>
-    <p>{{ totalCount }}</p>
-  </article>
+  <section class="stats-grid" aria-label="آمار درخواست‌ها">
+    <article class="stat-card total"><span>کل درخواست‌ها</span><strong>{{ stats.total }}</strong><small>در محدودهٔ دسترسی شما</small></article>
+    <article class="stat-card open"><span>درخواست‌های باز</span><strong>{{ stats.open }}</strong><small>در انتظار بررسی</small></article>
+    @if (userService.currentRole === "support") {
+      <article class="stat-card waiting"><span>آمادهٔ دریافت</span><strong>{{ stats.unassigned }}</strong><small>در انتظار پذیرش کارشناس</small></article>
+    }
+    <article class="stat-card progress"><span>در حال رسیدگی</span><strong>{{ stats.inProgress }}</strong><small>در جریان پیگیری</small></article>
+    <article class="stat-card waiting"><span>منتظر پاسخ کارمند</span><strong>{{ stats.waiting }}</strong><small>نیازمند اطلاعات بیشتر</small></article>
+    <article class="stat-card closed"><span>حل‌شده و بسته</span><strong>{{ stats.closed }}</strong><small>رسیدگی پایان‌یافته</small></article>
+  </section>
 
-  <article>
-    <h3>درخواست‌های باز</h3>
-    <p>{{ openCount }}</p>
-  </article>
-
-  <article>
-    <h3>درخواست‌های در حال رسیدگی</h3>
-    <p>{{ inProgressCount }}</p>
-  </article>
-
-  <article>
-    <h3>درخواست‌های بسته‌شده</h3>
-    <p>{{ closedCount }}</p>
-  </article>
+  <section class="dashboard-bottom">
+    <div>
+      <p class="eyebrow">شروع سریع</p>
+      <h2>از اینجا ادامه بده</h2>
+      <p>برای مشاهدهٔ جزئیات، فیلتر یا پیگیری یک درخواست وارد فهرست شوید.</p>
+    </div>
+    <a mat-flat-button routerLink="/tickets">رفتن به فهرست درخواست‌ها</a>
+  </section>
 </section>

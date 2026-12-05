@@ -4,26 +4,46 @@ body {
   margin: 0;
 }
 
-body {
-  direction: rtl;
-  font-family: Roboto, "Helvetica Neue", sans-serif;
-  background-color: #f5f7fb;
-  color: #1d2939;
+html {
+  color-scheme: light;
+  font-size: 16px;
 }
 
-* {
-  box-sizing: border-box;
+body {
+  direction: rtl;
+  background: #f3f6f7;
+  color: #20394c;
+  font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
+
+* { box-sizing: border-box; }
+button,
+input,
+textarea,
+select,
+.mat-mdc-button-base { font: inherit; }
+
 a:focus-visible,
 button:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
 select:focus-visible,
-mat-select:focus-visible {
-  outline: 3px solid #005fcc;
-  outline-offset: 3px;
-}a:focus-visible,
-button:focus-visible,
-select:focus-visible,
-mat-select:focus-visible {
-  outline: 3px solid #005fcc;
+.mat-mdc-select:focus-visible {
+  outline: 3px solid #087c69;
   outline-offset: 3px;
 }
+
+.mat-mdc-form-field { --mdc-outlined-text-field-container-shape: 10px; }
+.mat-mdc-card { --mdc-elevated-card-container-shape: 14px; }
+
+.status-open { color: #9c5e0b; background: #fff4e5; }
+.status-in-progress { color: #315eb5; background: #edf2ff; }
+.status-waiting-for-user { color: #79549b; background: #f5edfb; }
+.status-closed { color: #247449; background: #eaf6ef; }
+.priority-high { color: #b5473c !important; }
+.priority-medium { color: #ad741c !important; }
+.priority-low { color: #32805c !important; }
+.back-link { display: inline-flex; margin-bottom: 20px; color: #39766b; text-decoration: none; font-size: 0.88rem; }
+.back-link:hover { text-decoration: underline; }
+.status-badge { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 10px; border-radius: 20px; font-size: 0.73rem; font-weight: 700; }

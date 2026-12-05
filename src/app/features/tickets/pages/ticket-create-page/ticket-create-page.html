@@ -1,55 +1,40 @@
-<h2>ثبت درخواست پشتیبانی</h2>
+<section class="create-page" dir="rtl">
+  <a class="back-link" routerLink="/tickets">← بازگشت به درخواست‌ها</a>
+  <div class="page-title">
+    <p class="eyebrow">درخواست تازه</p>
+    <h1>ثبت درخواست پشتیبانی</h1>
+    <p>موضوع را با جزئیات بنویس تا تیم پشتیبانی سریع‌تر پیگیری کند.</p>
+  </div>
 
-<form [formGroup]="form" (ngSubmit)="onSubmitForm()">
-  <mat-form-field appearance="outline">
-    <mat-label>عنوان</mat-label>
-    <input matInput id="title" type="text" formControlName="title" />
+  <form [formGroup]="form" (ngSubmit)="onSubmitForm()">
+    <mat-form-field appearance="outline">
+      <mat-label>عنوان درخواست</mat-label>
+      <input matInput id="title" type="text" formControlName="title" placeholder="مثلاً: مشکل ورود به سامانه" />
+      @if (form.controls.title.invalid && (form.controls.title.touched || formSubmitted)) {
+        <mat-error>عنوان الزامی است و باید حداقل ۵ نویسه داشته باشد.</mat-error>
+      }
+    </mat-form-field>
 
-    @if (form.controls.title.invalid && (form.controls.title.touched || formSubmitted)) {
-      <mat-error>عنوان الزامی است و باید حداقل ۵ کاراکتر داشته باشد</mat-error>
-    }
-  </mat-form-field>
+    <mat-form-field appearance="outline">
+      <mat-label>توضیحات</mat-label>
+      <textarea matInput id="description" rows="6" formControlName="description" placeholder="چه اتفاقی افتاده و از چه زمانی؟"></textarea>
+      @if (form.controls.description.invalid && (form.controls.description.touched || formSubmitted)) {
+        <mat-error>توضیحات الزامی است و باید حداقل ۱۰ نویسه داشته باشد.</mat-error>
+      }
+    </mat-form-field>
 
-  <mat-form-field appearance="outline">
-    <mat-label>توضیحات</mat-label>
-    <textarea
-      matInput
-      id="description"
-      rows="4"
-      formControlName="description"
-    ></textarea>
+    <mat-form-field appearance="outline">
+      <mat-label>اولویت</mat-label>
+      <mat-select id="priority" formControlName="priority">
+        <mat-option value="low">پایین</mat-option>
+        <mat-option value="medium">متوسط</mat-option>
+        <mat-option value="high">بالا</mat-option>
+      </mat-select>
+    </mat-form-field>
 
-    @if (form.controls.description.invalid && (form.controls.description.touched || formSubmitted)) {
-      <mat-error>توضیحات الزامی است و باید حداقل ۱۰ کاراکتر داشته باشد</mat-error>
-    }
-  </mat-form-field>
-
-  <mat-form-field appearance="outline">
-    <mat-label>نام درخواست‌دهنده</mat-label>
-    <input
-      matInput
-      id="requesterName"
-      type="text"
-      formControlName="requesterName"
-    />
-
-    @if (form.controls.requesterName.invalid && (form.controls.requesterName.touched || formSubmitted)) {
-      <mat-error>نام درخواست‌دهنده را وارد کن</mat-error>
-    }
-  </mat-form-field>
-
-  <mat-form-field appearance="outline">
-    <mat-label>اولویت</mat-label>
-    <mat-select id="priority" formControlName="priority">
-      <mat-option value="low">پایین</mat-option>
-      <mat-option value="medium">متوسط</mat-option>
-      <mat-option value="high">بالا</mat-option>
-    </mat-select>
-  </mat-form-field>
-
-  <button mat-flat-button type="submit">بررسی فرم</button>
-</form>
-
-@if (formSubmitted && form.valid) {
-  <p>فرم معتبر است و آمادهٔ ثبت است</p>
-}
+    <div class="submit-row">
+      <span>درخواست به نام حساب کاربری شما ثبت می‌شود.</span>
+      <button mat-flat-button type="submit">ثبت درخواست</button>
+    </div>
+  </form>
+</section>

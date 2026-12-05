@@ -1,59 +1,77 @@
-# Myapp
+# میز پشتیبانی | سیستم مدیریت درخواست‌ها
 
-This project was generated using [Angular CLI](https://github.com/angular/angular-cli) version 20.0.4.
+سامانهٔ فرانت‌اند Angular برای ثبت، پیگیری و رسیدگی به درخواست‌های پشتیبانی کارکنان. رابط کاربری فارسی و راست‌چین است و سه نقش کارمند، کارشناس پشتیبانی و مدیر را پوشش می‌دهد.
 
-## Development server
+## قابلیت‌ها
 
-To start a local development server, run:
+- ورود آزمایشی با حساب‌های نمونه و نمایش امکانات بر اساس نقش
+- ثبت درخواست توسط کارمند و مشاهدهٔ درخواست‌های خودش
+- فیلتر وضعیت، اولویت، جست‌وجوی متن و وضعیت تخصیص متناسب با نقش؛ حفظ فیلترها هنگام بازگشت از جزئیات
+- دریافت تیکت آزاد توسط کارشناس و به‌روزرسانی وضعیت و اولویت
+- تخصیص کارشناس به تیکت توسط مدیر
+- گفت‌وگوی کارمند و کارشناس در صفحهٔ جزئیات؛ پاسخ کارمند پس از درخواست اطلاعات بیشتر فعال می‌شود
+- داشبورد آماری متناسب با نقش
+- جست‌وجو، افزودن، مشاهدهٔ آمار و حذف حساب‌ها برای مدیر
+- ۱۵ درخواست نمونه با اولویت‌ها و وضعیت‌های گوناگون
+- ذخیرهٔ داده‌های آزمایشی در مرورگر با `localStorage`
+- رابط واکنش‌گرا با Angular Material
 
-```bash
-ng serve
-```
+## پیش‌نیازها
 
-Once the server is running, open your browser and navigate to `http://localhost:4200/`. The application will automatically reload whenever you modify any of the source files.
+- Node.js نسخهٔ ۲۰ یا جدیدتر
+- npm
 
-## Code scaffolding
-
-Angular CLI includes powerful code scaffolding tools. To generate a new component, run:
-
-```bash
-ng generate component component-name
-```
-
-For a complete list of available schematics (such as `components`, `directives`, or `pipes`), run:
-
-```bash
-ng generate --help
-```
-
-## Building
-
-To build the project run:
+## نصب و اجرا
 
 ```bash
-ng build
+npm install
+npm start
 ```
 
-This will compile your project and store the build artifacts in the `dist/` directory. By default, the production build optimizes your application for performance and speed.
-
-## Running unit tests
-
-To execute unit tests with the [Karma](https://karma-runner.github.io) test runner, use the following command:
+سپس برنامه را در نشانی `http://localhost:4200` باز کنید. برای ساخت نسخهٔ نهایی:
 
 ```bash
-ng test
+npm run build
 ```
 
-## Running end-to-end tests
+## حساب‌های آزمایشی
 
-For end-to-end (e2e) testing, run:
+| نقش | ایمیل | رمز |
+|---|---|---|
+| مدیر | `manager@example.com` | `Manager123` |
+| کارشناس | `support@example.com` | `Support123` |
+| کارشناس دوم | `agent@example.com` | `Agent123` |
+| کارمند | `sara@example.com` | `Employee123` |
+| کارمند دوم | `ali@example.com` | `Employee123` |
 
-```bash
-ng e2e
+حساب‌هایی که مدیر از داخل برنامه اضافه می‌کند با رمز اولیهٔ `Welcome123!` وارد می‌شوند. حساب‌ها و رمزهای این بخش صرفاً دادهٔ آزمایشی فرانت‌اند هستند.
+
+## ساختار اصلی پروژه
+
+```text
+src/app/
+├── features/
+│   ├── auth/          # صفحهٔ ورود، نشست آزمایشی و Route Guardها
+│   ├── dashboard/     # داشبورد نقش‌محور و آمار
+│   ├── tickets/       # مدل، سرویس، فهرست، ایجاد و جزئیات تیکت
+│   ├── users/         # مدیریت کاربران مدیر
+│   └── not-found/     # مسیر نامعتبر
+├── layout/            # هدر، ناوبری و قاب مشترک برنامه
+├── app.routes.ts      # مسیرها و بارگذاری تنبل صفحه‌ها
+└── app.config.ts      # پیکربندی Angular
 ```
 
-Angular CLI does not come with an end-to-end testing framework by default. You can choose one that suits your needs.
+داده‌های نمونه و عملیات تیکت فعلاً در `TicketService` و `localStorage` هستند. بک‌اند در این نسخه پیاده نشده است؛ برنامهٔ ادامهٔ پروژه اتصال همین جریان‌ها به API و افزودن بک‌اند ساده با MongoDB است.
 
-## Additional Resources
+## مسیرهای برنامه
 
-For more information on using the Angular CLI, including detailed command references, visit the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+- `/login` ورود
+- `/dashboard` داشبورد متناسب با نقش
+- `/tickets` فهرست درخواست‌های قابل مشاهده برای حساب فعلی
+- `/tickets/new` فرم ثبت درخواست برای کارمند
+- `/tickets/:id` جزئیات، گفت‌وگو و عملیات متناسب با نقش
+- `/users` مدیریت کاربران مدیر
+
+## تصاویر
+
+برای تحویل نهایی باید از صفحهٔ داشبورد، فهرست تیکت‌ها، جزئیات، فرم ثبت درخواست و جدول کاربران تصویر تهیه و در این بخش قرار داده شود.
