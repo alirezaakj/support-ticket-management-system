@@ -4,10 +4,16 @@ import { RouterLink } from "@angular/router";
 import { TicketService } from "../../services/ticket-service";
 import { Ticket, TicketPriority, TicketStatus } from "../../models/ticket-model";
 import { UserRoleService } from "../../../auth/services/user-role-service";
+import { MatButtonModule } from "@angular/material/button";
+import { MatFormFieldModule} from "@angular/material/form-field";
+import { MatInputModule } from "@angular/material/input";
+import { MatSelectModule } from "@angular/material/select";
+import { MatCardModule } from "@angular/material/card";
 
 @Component({
   selector: "app-tickets-page",
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink,
+  MatButtonModule, MatFormFieldModule, MatSelectModule, MatInputModule, MatCardModule ],
   templateUrl: "./tickets-page.html",
   styleUrl: "./tickets-page.css",
 })
@@ -36,14 +42,12 @@ get filteredTickets(): Ticket[] {
   });
 }
 
-changeStatusFilter(event: Event): void {
-  const value = (event.target as HTMLSelectElement).value;
-  this.statusFilter = value as "all" | TicketStatus;
+changeStatusFilter(value: "all" | TicketStatus): void {
+  this.statusFilter = value;
 }
 
-changePriorityFilter(event: Event): void {
-  const value = (event.target as HTMLSelectElement).value;
-  this.priorityFilter = value as "all" | TicketPriority;
+changePriorityFilter(value: "all" | TicketPriority): void {
+  this.priorityFilter = value;
 }
 
 }

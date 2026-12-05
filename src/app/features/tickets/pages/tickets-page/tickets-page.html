@@ -1,46 +1,56 @@
 <h2>فهرست درخواست‌های پشتیبانی</h2>
 
 @if (userRoleService.currentRole === "employee") {
-  <a routerLink="/tickets/new">ثبت درخواست جدید</a>
+  <a mat-flat-button routerLink="/tickets/new">ثبت درخواست جدید</a>
 }
 
 <div>
-  <label for="statusFilter">فیلتر وضعیت</label>
-  <select
-    id="statusFilter"
-    [value]="statusFilter"
-    (change)="changeStatusFilter($event)"
-  >
-    <option value="all">همهٔ وضعیت‌ها</option>
-    <option value="open">باز</option>
-    <option value="in-progress">در حال رسیدگی</option>
-    <option value="closed">بسته</option>
-  </select>
+  <mat-form-field appearance="outline">
+    <mat-label>فیلتر وضعیت</mat-label>
+    <mat-select
+      [value]="statusFilter"
+      (selectionChange)="changeStatusFilter($event.value)"
+    >
+      <mat-option value="all">همهٔ وضعیت‌ها</mat-option>
+      <mat-option value="open">باز</mat-option>
+      <mat-option value="in-progress">در حال رسیدگی</mat-option>
+      <mat-option value="closed">بسته</mat-option>
+    </mat-select>
+  </mat-form-field>
 
-  <label for="priorityFilter">فیلتر اولویت</label>
-  <select
-    id="priorityFilter"
-    [value]="priorityFilter"
-    (change)="changePriorityFilter($event)"
-  >
-    <option value="all">همهٔ اولویت‌ها</option>
-    <option value="low">پایین</option>
-    <option value="medium">متوسط</option>
-    <option value="high">بالا</option>
-  </select>
+  <mat-form-field appearance="outline">
+    <mat-label>فیلتر اولویت</mat-label>
+    <mat-select
+      [value]="priorityFilter"
+      (selectionChange)="changePriorityFilter($event.value)"
+    >
+      <mat-option value="all">همهٔ اولویت‌ها</mat-option>
+      <mat-option value="low">پایین</mat-option>
+      <mat-option value="medium">متوسط</mat-option>
+      <mat-option value="high">بالا</mat-option>
+    </mat-select>
+  </mat-form-field>
 </div>
 
 @if (filteredTickets.length > 0) {
   <section>
     @for (ticket of filteredTickets; track ticket.id) {
-      <article>
-        <h3>{{ ticket.title }}</h3>
-        <p>درخواست‌دهنده: {{ ticket.requesterName }}</p>
-        <p>وضعیت: {{ ticket.status }}</p>
-        <p>اولویت: {{ ticket.priority }}</p>
-        <p>تاریخ ثبت: {{ ticket.createdAt | date:"yyyy/MM/dd" }}</p>
-        <a [routerLink]="ticketUrl(ticket.id)">جزئیات</a>
-      </article>
+      <mat-card>
+        <mat-card-header>
+          <mat-card-title>{{ ticket.title }}</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <p>درخواست‌دهنده: {{ ticket.requesterName }}</p>
+          <p>وضعیت: {{ ticket.status }}</p>
+          <p>اولویت: {{ ticket.priority }}</p>
+          <p>تاریخ ثبت: {{ ticket.createdAt | date:"yyyy/MM/dd" }}</p>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <a mat-button [routerLink]="ticketUrl(ticket.id)">جزئیات</a>
+        </mat-card-actions>
+      </mat-card>
     }
   </section>
 } @else {
