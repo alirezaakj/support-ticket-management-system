@@ -3,6 +3,7 @@ import { Component, inject } from "@angular/core";
 import { RouterLink } from "@angular/router";
 import { TicketService } from "../../services/ticket-service";
 import { Ticket, TicketPriority, TicketStatus } from "../../models/ticket-model";
+import { UserRoleService } from "../../../auth/services/user-role-service";
 
 @Component({
   selector: "app-tickets-page",
@@ -12,6 +13,8 @@ import { Ticket, TicketPriority, TicketStatus } from "../../models/ticket-model"
 })
 export class TicketsPage {
   private ticketService = inject(TicketService);
+  userRoleService = inject(UserRoleService);
+  
   tickets = this.ticketService.getAllTick();
 
   ticketUrl(id: number): string {

@@ -1,5 +1,8 @@
 <h2>فهرست درخواست‌های پشتیبانی</h2>
-<a routerLink="/tickets/new">ثبت درخواست جدید</a>
+
+@if (userRoleService.currentRole === "employee") {
+  <a routerLink="/tickets/new">ثبت درخواست جدید</a>
+}
 
 <div>
   <label for="statusFilter">فیلتر وضعیت</label>
