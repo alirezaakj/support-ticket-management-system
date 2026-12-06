@@ -55,8 +55,10 @@
 .identity-message {
   position: relative;
   z-index: 1;
-  max-width: 700px;
-  margin-top: 38px;
+  width: 100%;
+  max-width: 760px;
+  margin: auto;
+  text-align: center;
 }
 
 .identity-message h1 {
@@ -66,23 +68,6 @@
   font-weight: 700;
   line-height: 1.55;
   letter-spacing: -0.035em;
-}
-
-.identity-message p {
-  margin: 12px 0 0;
-  color: #d3e0e9;
-  font-size: 0.9rem;
-  line-height: 1.9;
-}
-
-.identity-symbol {
-  position: absolute;
-  left: 18px;
-  bottom: -92px;
-  color: rgb(255 255 255 / 5%);
-  font-size: 285px;
-  transform: rotate(-15deg);
-  user-select: none;
 }
 
 .login-card {
@@ -147,9 +132,7 @@
 @media (max-width: 600px) {
   .login-page { padding: 12px 12px 32px; }
   .login-identity { min-height: 270px; padding: 22px; border-radius: 8px; }
-  .identity-message { margin-top: 32px; }
+  .identity-message { margin: auto; }
   .identity-message h1 { font-size: 1.55rem; }
-  .identity-message p { max-width: 270px; font-size: 0.79rem; }
-  .identity-symbol { left: -28px; bottom: -58px; font-size: 200px; }
   .login-card { width: calc(100% - 16px); margin-top: -22px; padding: 23px 18px 24px; }
 }

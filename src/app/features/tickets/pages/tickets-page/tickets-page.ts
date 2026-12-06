@@ -5,7 +5,6 @@ import { MatButtonModule } from "@angular/material/button";
 import { MatFormFieldModule } from "@angular/material/form-field";
 import { MatInputModule } from "@angular/material/input";
 import { MatSelectModule } from "@angular/material/select";
-import { MatCardModule } from "@angular/material/card";
 import { UserRoleService } from "../../../auth/services/user-role-service";
 import { Ticket, TicketPriority, TicketStatus } from "../../models/ticket-model";
 import { TicketService } from "../../services/ticket-service";
@@ -16,7 +15,7 @@ type AssignmentFilter = "all" | "mine" | "assigned" | "unassigned";
 @Component({
   selector: "app-tickets-page",
   standalone: true,
-  imports: [DatePipe, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule, MatCardModule],
+  imports: [DatePipe, RouterLink, MatButtonModule, MatFormFieldModule, MatInputModule, MatSelectModule],
   templateUrl: "./tickets-page.html",
   styleUrl: "./tickets-page.css",
 })

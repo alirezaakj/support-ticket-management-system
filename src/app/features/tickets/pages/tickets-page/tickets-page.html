@@ -50,36 +50,52 @@
     </div>
   </section>
 
-  <div class="results-heading"><h2>درخواست‌ها</h2><span>{{ filteredTickets.length }} مورد</span></div>
+  <div class="results-heading">
+    <h2>فهرست درخواست‌ها</h2>
+    <span>{{ filteredTickets.length }} مورد</span>
+  </div>
 
   @if (filteredTickets.length > 0) {
-    <section class="ticket-grid" aria-label="فهرست درخواست‌ها">
-      @for (ticket of filteredTickets; track ticket.id) {
-        <mat-card class="ticket-card" appearance="outlined">
-          <mat-card-content>
-            <div class="card-topline">
-              <span class="status-badge" [class]="statusClass(ticket.status)">{{ statusLabel(ticket.status) }}</span>
-              <span class="ticket-number">#{{ ticket.id }}</span>
-            </div>
-            <h3>{{ ticket.title }}</h3>
-            <p class="ticket-description">{{ ticket.description }}</p>
-            <div class="ticket-meta">
-              <span class="priority-mark" [class]="'priority-' + ticket.priority"><span class="material-icons" aria-hidden="true">flag</span>{{ priorityLabel(ticket.priority) }}</span>
-              @if (userRoleService.currentRole !== "employee") {
-                <span class="requester-name"><span class="material-icons" aria-hidden="true">person</span>{{ ticket.requesterName }}</span>
-              }
-            </div>
-          </mat-card-content>
-          <mat-card-actions>
-            <span class="ticket-date"><span class="material-icons" aria-hidden="true">calendar_today</span>{{ ticket.createdAt | date:"yyyy/MM/dd" }}</span>
-            @if (userRoleService.currentRole !== "employee") {
-              <span class="assigned-name">{{ assignedName(ticket) }}</span>
+    <div class="table-panel">
+      <div class="table-scroll">
+        <table class="ticket-table">
+          <thead>
+            <tr>
+              <th scope="col">شماره</th>
+              <th scope="col">عنوان درخواست</th>
+              @if (userRoleService.currentRole !== "employee") { <th scope="col">درخواست‌دهنده</th> }
+              <th scope="col">اولویت</th>
+              @if (userRoleService.currentRole !== "employee") { <th scope="col">کارشناس</th> }
+              <th scope="col">وضعیت</th>
+              <th scope="col">تاریخ ثبت</th>
+              <th scope="col">جزئیات</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (ticket of filteredTickets; track ticket.id) {
+              <tr>
+                <td class="ticket-id" data-label="شماره">#{{ ticket.id }}</td>
+                <td class="ticket-subject" data-label="عنوان درخواست">
+                  <strong>{{ ticket.title }}</strong>
+                  <small>{{ ticket.description }}</small>
+                </td>
+                @if (userRoleService.currentRole !== "employee") {
+                  <td data-label="درخواست‌دهنده">{{ ticket.requesterName }}</td>
+                }
+                <td data-label="اولویت"><span class="priority-value" [class]="'priority-' + ticket.priority"><i></i>{{ priorityLabel(ticket.priority) }}</span></td>
+                @if (userRoleService.currentRole !== "employee") {
+                  <td class="assigned-cell" data-label="کارشناس">{{ assignedName(ticket) }}</td>
+                }
+                <td data-label="وضعیت"><span class="status-badge" [class]="statusClass(ticket.status)">{{ statusLabel(ticket.status) }}</span></td>
+                <td class="date-cell" data-label="تاریخ ثبت">{{ ticket.createdAt | date:"yyyy/MM/dd" }}</td>
+                <td data-label="جزئیات"><a mat-button [routerLink]="ticketUrl(ticket.id)" [attr.aria-label]="'جزئیات درخواست ' + ticket.title">مشاهده</a></td>
+              </tr>
             }
-            <a mat-button [routerLink]="ticketUrl(ticket.id)" [attr.aria-label]="'جزئیات درخواست ' + ticket.title">جزئیات <span class="material-icons" aria-hidden="true">arrow_back</span></a>
-          </mat-card-actions>
-        </mat-card>
-      }
-    </section>
+          </tbody>
+        </table>
+      </div>
+      <footer class="table-footer">نمایش {{ filteredTickets.length }} درخواست</footer>
+    </div>
   } @else {
     <section class="empty-state">
       <span class="material-icons" aria-hidden="true">search_off</span>
