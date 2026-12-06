@@ -1,4 +1,5 @@
 import mongoose from "mongoose";
+import type { InferSchemaType } from "mongoose";
 
 const messageSchema = new mongoose.Schema({
   id: { type: Number, required: true },
@@ -30,3 +31,4 @@ const ticketSchema = new mongoose.Schema({
 ticketSchema.index({ status: 1, priority: 1 });
 
 export const Ticket = mongoose.model("Ticket", ticketSchema);
+export type TicketData = InferSchemaType<typeof ticketSchema>;

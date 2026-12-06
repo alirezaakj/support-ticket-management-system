@@ -1,6 +1,7 @@
 import cors from "cors";
 import dotenv from "dotenv";
 import express from "express";
+import type { ErrorRequestHandler } from "express";
 import mongoose from "mongoose";
 import ticketRoutes from "./routes/tickets.js";
 
@@ -23,16 +24,17 @@ app.use(cors({ origin: allowedOrigins }));
 app.use(express.json({ limit: "100kb" }));
 app.get("/api/health", (_req, res) => res.json({ status: "ok", database: mongoose.connection.readyState === 1 ? "connected" : "disconnected" }));
 app.use("/api/tickets", ticketRoutes);
-app.use((error, _req, res, _next) => {
+const errorHandler: ErrorRequestHandler = (error: unknown, _req, res, _next) => {
   console.error(error);
   res.status(500).json({ message: "خطایی در سرور رخ داد." });
-});
+};
+app.use(errorHandler);
 
 try {
   await mongoose.connect(mongoUri);
   app.listen(port, "127.0.0.1", () => console.log(`Ticket API is running at http://127.0.0.1:${port}`));
 } catch (error) {
   console.error("اتصال به MongoDB ناموفق بود. مطمئن شوید MongoDB در حال اجراست و MONGODB_URI درست است.");
-  console.error(error.message);
+  console.error(error instanceof Error ? error.message : error);
   process.exit(1);
 }

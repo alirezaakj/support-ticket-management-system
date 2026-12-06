@@ -1,14 +1,16 @@
 import { Router } from "express";
+import type { FilterQuery } from "mongoose";
 import { Ticket } from "../models/ticket.js";
+import type { TicketData } from "../models/ticket.js";
 
 const router = Router();
 const allowedStatuses = new Set(["open", "in-progress", "waiting-for-user", "closed"]);
 const allowedPriorities = new Set(["low", "medium", "high"]);
 
 router.get("/", async (req, res) => {
-  const filters = {};
-  if (req.query.status && allowedStatuses.has(req.query.status)) filters.status = req.query.status;
-  if (req.query.priority && allowedPriorities.has(req.query.priority)) filters.priority = req.query.priority;
+  const filters: FilterQuery<TicketData> = {};
+  if (typeof req.query.status === "string" && allowedStatuses.has(req.query.status)) filters.status = req.query.status;
+  if (typeof req.query.priority === "string" && allowedPriorities.has(req.query.priority)) filters.priority = req.query.priority;
   if (typeof req.query.createdByUserId === "string") filters.createdByUserId = req.query.createdByUserId;
   if (typeof req.query.assignedToUserId === "string") filters.assignedToUserId = req.query.assignedToUserId;
 
@@ -98,17 +100,17 @@ router.patch("/:id", async (req, res) => {
   const id = Number(req.params.id);
   if (!Number.isInteger(id) || id < 1) return res.status(400).json({ message: "شمارهٔ درخواست معتبر نیست." });
 
-  const changes = {};
+  const changes: Record<string, unknown> = {};
   for (const key of ["status", "priority", "assignedToUserId"]) {
     if (Object.hasOwn(req.body ?? {}, key)) changes[key] = req.body[key];
   }
   if (!Object.keys(changes).length || Object.keys(req.body ?? {}).some(key => !Object.hasOwn(changes, key))) {
     return res.status(400).json({ message: "فقط وضعیت، اولویت و کارشناس قابل تغییر هستند." });
   }
-  if (changes.status !== undefined && !allowedStatuses.has(changes.status)) {
+  if (changes.status !== undefined && (typeof changes.status !== "string" || !allowedStatuses.has(changes.status))) {
     return res.status(400).json({ message: "وضعیت درخواست معتبر نیست." });
   }
-  if (changes.priority !== undefined && !allowedPriorities.has(changes.priority)) {
+  if (changes.priority !== undefined && (typeof changes.priority !== "string" || !allowedPriorities.has(changes.priority))) {
     return res.status(400).json({ message: "اولویت درخواست معتبر نیست." });
   }
   if (changes.assignedToUserId !== undefined && changes.assignedToUserId !== null && typeof changes.assignedToUserId !== "string") {
