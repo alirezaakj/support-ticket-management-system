@@ -1,3 +1,20 @@
+:root {
+  --color-primary: #174a7e;
+  --color-secondary: #2563a6;
+  --color-navy: #15324f;
+  --color-primary-hover: #123b65;
+  --color-page: #f4f7fa;
+  --color-card: #ffffff;
+  --color-table-header: #dfeaf5;
+  --color-border: #d8e2ec;
+  --color-text: #26384a;
+  --color-text-secondary: #64748b;
+  --color-success: #29805c;
+  --color-warning: #b58429;
+  --color-error: #b44747;
+  --radius-card: 10px;
+}
+
 html,
 body {
   min-height: 100%;
@@ -11,8 +28,8 @@ html {
 
 body {
   direction: rtl;
-  background: #f3f6f7;
-  color: #20394c;
+  background: var(--color-page);
+  color: var(--color-text);
   font-family: "Vazirmatn", Tahoma, Arial, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
@@ -22,7 +39,12 @@ button,
 input,
 textarea,
 select,
-.mat-mdc-button-base { font: inherit; }
+.mat-mdc-typography,
+.mat-mdc-form-field,
+.mat-mdc-select,
+.mat-mdc-option,
+.mat-mdc-button-base { font-family: "Vazirmatn", Tahoma, Arial, sans-serif; }
+button,input,textarea,select,.mat-mdc-button-base { font-size: inherit; }
 
 a:focus-visible,
 button:focus-visible,
@@ -30,20 +52,20 @@ input:focus-visible,
 textarea:focus-visible,
 select:focus-visible,
 .mat-mdc-select:focus-visible {
-  outline: 3px solid #087c69;
+  outline: 3px solid var(--color-secondary);
   outline-offset: 3px;
 }
 
-.mat-mdc-form-field { --mdc-outlined-text-field-container-shape: 10px; }
-.mat-mdc-card { --mdc-elevated-card-container-shape: 14px; }
+.mat-mdc-form-field { --mdc-outlined-text-field-container-shape: 7px; }
+.mat-mdc-card { --mdc-elevated-card-container-shape: var(--radius-card); }
 
-.status-open { color: #9c5e0b; background: #fff4e5; }
-.status-in-progress { color: #315eb5; background: #edf2ff; }
-.status-waiting-for-user { color: #79549b; background: #f5edfb; }
-.status-closed { color: #247449; background: #eaf6ef; }
-.priority-high { color: #b5473c !important; }
-.priority-medium { color: #ad741c !important; }
-.priority-low { color: #32805c !important; }
-.back-link { display: inline-flex; margin-bottom: 20px; color: #39766b; text-decoration: none; font-size: 0.88rem; }
+.status-open { color: #875a13; background: #fff3dc; }
+.status-in-progress { color: #245c98; background: #e8f0fa; }
+.status-waiting-for-user { color: #6a5386; background: #f1ebf8; }
+.status-closed { color: var(--color-success); background: #e8f4ed; }
+.priority-high { color: var(--color-error) !important; }
+.priority-medium { color: var(--color-warning) !important; }
+.priority-low { color: var(--color-success) !important; }
+.back-link { display: inline-flex; margin-bottom: 16px; color: var(--color-primary); text-decoration: none; font-size: 0.86rem; }
 .back-link:hover { text-decoration: underline; }
-.status-badge { display: inline-flex; align-items: center; min-height: 27px; padding: 4px 10px; border-radius: 20px; font-size: 0.73rem; font-weight: 700; }
+.status-badge { display: inline-flex; align-items: center; min-height: 25px; padding: 3px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }

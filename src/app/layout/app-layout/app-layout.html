@@ -1,21 +1,5 @@
 <div class="app-shell" dir="rtl">
-  <header class="topbar">
-    <a class="brand" routerLink="/dashboard" aria-label="صفحهٔ اصلی سامانه">
-      <span class="brand-icon">پ</span>
-      <span>
-        <strong>میز پشتیبانی</strong>
-        <small>مدیریت درخواست‌های سازمان</small>
-      </span>
-    </a>
-
-    <nav aria-label="ناوبری اصلی">
-      <a routerLink="/dashboard" routerLinkActive="active">داشبورد</a>
-      <a routerLink="/tickets" routerLinkActive="active">درخواست‌ها</a>
-      @if (userRoleService.currentRole === "manager") {
-        <a routerLink="/users" routerLinkActive="active">کاربران</a>
-      }
-    </nav>
-
+  <header class="site-header">
     <div class="account-area">
       <div class="account-avatar" aria-hidden="true">{{ userRoleService.currentUser?.fullName?.slice(0, 1) }}</div>
       <div class="account-copy">
@@ -24,11 +8,21 @@
       </div>
       <button mat-button type="button" class="logout-button" (click)="logout()">خروج</button>
     </div>
+
+    <div class="brand-title">
+      <h1>سامانه ثبت درخواست‌های پشتیبانی</h1>
+    </div>
+
+    <nav aria-label="ناوبری اصلی">
+      <a routerLink="/dashboard" routerLinkActive="active">داشبورد</a>
+      <a routerLink="/tickets" routerLinkActive="active">درخواست‌ها</a>
+      @if (userRoleService.currentRole === "manager") {
+        <a routerLink="/users" routerLinkActive="active">کاربران</a>
+      }
+    </nav>
   </header>
 
   <main class="page-container">
     <router-outlet />
   </main>
-
-  <footer class="app-footer">سامانهٔ مدیریت درخواست‌های پشتیبانی</footer>
 </div>
