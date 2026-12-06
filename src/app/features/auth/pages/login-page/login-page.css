@@ -20,13 +20,8 @@
   background: #fff;
 }
 .login-identity { display: flex; width: min(680px, 100%); flex-direction: column; padding: 0; color: var(--color-text); }
-.identity-brand { display: inline-flex; align-items: center; gap: 8px; align-self: flex-start; color: inherit; }
-.identity-mark { display: grid; width: 35px; height: 35px; place-items: center; }
-.identity-mark img { display: block; width: 32px; height: 32px; object-fit: contain; }
-.identity-brand strong,.identity-brand small { display: block; }
-.identity-brand strong { font-size: 0.83rem; font-weight: 600; }
-.identity-brand small { margin-top: 1px; color: var(--color-text-secondary); font-size: 0.62rem; }
-.identity-message { width: min(680px, 100%); margin: 26px auto 22px; padding: 16px 22px; border: 1px solid #f1d2d2; border-radius: 6px; background: var(--color-primary-soft); text-align: center; }
+.identity-message { display: flex; width: min(680px, 100%); min-height: 76px; align-items: center; justify-content: center; gap: 12px; margin: 26px auto 22px; padding: 14px 22px; border: 1px solid #f1d2d2; border-radius: 6px; background: var(--color-primary-soft); text-align: center; }
+.identity-logo { display: block; flex: 0 0 38px; width: 38px; height: 38px; object-fit: contain; }
 .identity-message h1 { margin: 0; color: #8f2d30; font-size: 1.28rem; font-weight: 600; line-height: 1.7; }
 .login-card { width: min(420px, 100%); padding: 22px 24px 24px; border: 1px solid var(--color-border); border-radius: 6px; background: #fff; box-shadow: 0 5px 18px rgb(32 54 82 / 6%); }
 .login-heading { display: flex; align-items: center; gap: 9px; margin-bottom: 16px; }
@@ -39,7 +34,8 @@
 
 @media (max-width: 600px) {
   .login-page { padding: 20px 12px 32px; }
-  .identity-message { margin: 22px auto 17px; padding: 13px 15px; }
+  .identity-message { min-height: 68px; gap: 9px; margin: 22px auto 17px; padding: 12px 14px; }
+  .identity-logo { flex-basis: 31px; width: 31px; height: 31px; }
   .identity-message h1 { font-size: 1.1rem; }
   .login-card { padding: 18px 15px 20px; }
 }
