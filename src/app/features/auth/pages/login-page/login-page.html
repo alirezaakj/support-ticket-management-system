@@ -1,26 +1,22 @@
 <main class="login-page" dir="rtl">
-  <section class="login-identity">
-    <div class="identity-brand">
+  <section class="login-identity" aria-labelledby="login-title">
+    <div class="identity-brand" aria-label="پشتیبان">
       <span class="identity-mark"><span class="material-icons" aria-hidden="true">support_agent</span></span>
-      <span><strong>پشتیبان</strong><small>مرکز درخواست سازمان</small></span>
+      <span><strong>پشتیبان</strong><small>درخواست‌های سازمان</small></span>
     </div>
+
     <div class="identity-message">
-      <h1>سامانهٔ مدیریت<br />درخواست‌های پشتیبانی</h1>
-      <div class="identity-workflow">
-        <span><i>۱</i>ثبت درخواست</span>
-        <b aria-hidden="true"></b>
-        <span><i>۲</i>رسیدگی کارشناس</span>
-        <b aria-hidden="true"></b>
-        <span><i>۳</i>دریافت پاسخ</span>
-      </div>
+      <h1 id="login-title">مدیریت درخواست‌های پشتیبانی</h1>
+      <p>برای ثبت و پیگیری درخواست‌ها وارد حساب خود شوید.</p>
     </div>
+
     <span class="identity-symbol material-icons" aria-hidden="true">confirmation_number</span>
   </section>
 
   <mat-card class="login-card">
     <header class="login-heading">
       <span class="login-lock material-icons" aria-hidden="true">lock_open</span>
-      <div><h2>ورود به سامانه</h2><p>با حساب کاربری خود وارد شوید.</p></div>
+      <h2>ورود به حساب کاربری</h2>
     </header>
 
     <form [formGroup]="form" (ngSubmit)="submit()">
@@ -44,8 +40,7 @@
         <p class="error-message" role="alert">{{ errorMessage }}</p>
       }
 
-      <button mat-flat-button type="submit">ورود به سامانه</button>
+      <button mat-flat-button type="submit">ورود</button>
     </form>
-
   </mat-card>
 </main>
