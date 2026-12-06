@@ -83,7 +83,7 @@ export class TicketDetailPage {
   }
 
   priorityIcon(priority: TicketPriority): string {
-    return { low: "south", medium: "flag", high: "keyboard_double_arrow_up" }[priority];
+    return { low: "south", medium: "drag_handle", high: "north" }[priority];
   }
 
   assignedName(): string {
