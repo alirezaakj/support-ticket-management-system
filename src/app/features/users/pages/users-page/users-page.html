@@ -1,11 +1,11 @@
 <section class="page-heading" dir="rtl">
   <div>
-    <p class="eyebrow">مدیریت دسترسی‌ها</p>
-    <h1>کاربران سامانه</h1>
-    <p class="subtitle">حساب‌های کاربری، نقش‌ها و درخواست‌های مرتبط را مدیریت کنید.</p>
+    <span class="section-kicker">حساب‌های سامانه</span>
+    <h1>کاربران</h1>
   </div>
   <button mat-flat-button type="button" (click)="showForm = !showForm">
-    {{ showForm ? "بستن فرم" : "+ افزودن کاربر" }}
+    <span class="material-icons" aria-hidden="true">{{ showForm ? "close" : "person_add" }}</span>
+    {{ showForm ? "بستن فرم" : "افزودن کاربر" }}
   </button>
 </section>
 

@@ -1,9 +1,27 @@
 <main class="login-page" dir="rtl">
+  <section class="login-identity">
+    <div class="identity-brand">
+      <span class="identity-mark"><span class="material-icons" aria-hidden="true">support_agent</span></span>
+      <span><strong>پشتیبان</strong><small>مرکز درخواست سازمان</small></span>
+    </div>
+    <div class="identity-message">
+      <h1>سامانهٔ مدیریت<br />درخواست‌های پشتیبانی</h1>
+      <div class="identity-workflow">
+        <span><i>۱</i>ثبت درخواست</span>
+        <b aria-hidden="true"></b>
+        <span><i>۲</i>رسیدگی کارشناس</span>
+        <b aria-hidden="true"></b>
+        <span><i>۳</i>دریافت پاسخ</span>
+      </div>
+    </div>
+    <span class="identity-symbol material-icons" aria-hidden="true">confirmation_number</span>
+  </section>
+
   <mat-card class="login-card">
-    <div class="brand-mark" aria-hidden="true"><span class="material-icons">support_agent</span></div>
-    <p class="eyebrow">سامانهٔ پشتیبانی سازمان</p>
-    <h1>خوش آمدید</h1>
-    <p class="intro">برای ثبت و پیگیری درخواست‌ها وارد حساب خود شوید.</p>
+    <header class="login-heading">
+      <span class="login-lock material-icons" aria-hidden="true">lock_open</span>
+      <div><h2>ورود به سامانه</h2><p>با حساب کاربری خود وارد شوید.</p></div>
+    </header>
 
     <form [formGroup]="form" (ngSubmit)="submit()">
       <mat-form-field appearance="outline">

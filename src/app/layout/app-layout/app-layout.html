@@ -1,25 +1,23 @@
 <div class="app-shell" dir="rtl">
   <header class="site-header">
-    <div class="account-area">
-      <div class="account-avatar" aria-hidden="true"><span class="material-icons">person</span></div>
-      <div class="account-copy">
-        <strong>{{ userRoleService.currentUser?.fullName }}</strong>
-        <span>{{ roleLabel }}</span>
-      </div>
-      <button mat-button type="button" class="logout-button" (click)="logout()">خروج</button>
-    </div>
+    <a class="brand" routerLink="/dashboard" aria-label="داشبورد سامانه">
+      <span class="brand-mark" aria-hidden="true"><span class="material-icons">support_agent</span></span>
+      <span class="brand-copy"><strong>پشتیبان</strong><small>مرکز درخواست سازمان</small></span>
+    </a>
 
-    <div class="brand-title">
-      <h1>سامانه ثبت درخواست‌های پشتیبانی</h1>
-    </div>
-
-    <nav aria-label="ناوبری اصلی">
-      <a routerLink="/dashboard" routerLinkActive="active">داشبورد</a>
-      <a routerLink="/tickets" routerLinkActive="active">درخواست‌ها</a>
+    <nav class="main-nav" aria-label="ناوبری اصلی">
+      <a routerLink="/dashboard" routerLinkActive="active"><span class="material-icons" aria-hidden="true">space_dashboard</span>داشبورد</a>
+      <a routerLink="/tickets" routerLinkActive="active"><span class="material-icons" aria-hidden="true">confirmation_number</span>درخواست‌ها</a>
       @if (userRoleService.currentRole === "manager") {
-        <a routerLink="/users" routerLinkActive="active">کاربران</a>
+        <a routerLink="/users" routerLinkActive="active"><span class="material-icons" aria-hidden="true">groups</span>کاربران</a>
       }
     </nav>
+
+    <div class="account-area">
+      <span class="account-avatar" aria-hidden="true"><span class="material-icons">person</span></span>
+      <span class="account-copy"><strong>{{ userRoleService.currentUser?.fullName }}</strong><small>{{ roleLabel }}</small></span>
+      <button mat-button type="button" class="logout-button" (click)="logout()" aria-label="خروج از حساب"><span class="material-icons" aria-hidden="true">logout</span><span>خروج</span></button>
+    </div>
   </header>
 
   <main class="page-container">

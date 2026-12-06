@@ -1,5 +1,5 @@
 <section class="detail-page" dir="rtl">
-  <a class="back-link" routerLink="/tickets">← بازگشت به فهرست درخواست‌ها</a>
+  <a class="back-link" routerLink="/tickets"><span class="material-icons" aria-hidden="true">arrow_forward</span>فهرست درخواست‌ها</a>
 
   @if (ticket) {
     <article class="detail-card">
@@ -10,10 +10,10 @@
             <span class="status-badge" [class]="'status-' + ticket.status">{{ statusLabel }}</span>
           </div>
           <h1>{{ ticket.title }}</h1>
-          <p>ثبت‌شده در {{ ticket.createdAt | date:"yyyy/MM/dd - HH:mm" }}</p>
+          <span class="created-date"><span class="material-icons" aria-hidden="true">calendar_today</span>ثبت‌شده در {{ ticket.createdAt | date:"yyyy/MM/dd - HH:mm" }}</span>
         </div>
         @if (userService.currentRole === "support" && ticket.assignedToUserId === null && ticket.status === "open") {
-          <button mat-flat-button type="button" (click)="claimTicket()">دریافت این درخواست</button>
+          <button mat-flat-button type="button" (click)="claimTicket()"><span class="material-icons" aria-hidden="true">task_alt</span>دریافت درخواست</button>
         }
       </header>
 
@@ -21,105 +21,108 @@
         <p class="inline-notice" role="status">{{ assignmentMessage }}</p>
       }
 
-      @if (userService.currentRole === "manager" && ticket.status !== "closed") {
-        <section class="assignment-panel">
-          <div>
-            <h2>تخصیص به کارشناس</h2>
-            <p>مسئول فعلی: {{ assignedName() }}</p>
-          </div>
-          <div class="assignment-controls">
-            <mat-form-field appearance="outline">
-              <mat-label>کارشناس پشتیبانی</mat-label>
-              <mat-select [value]="selectedSupportId" (selectionChange)="selectedSupportId = $event.value">
-                @for (agent of supportAgents; track agent.id) {
-                  <mat-option [value]="agent.id">{{ agent.fullName }} ({{ agent.email }})</mat-option>
-                }
-              </mat-select>
-            </mat-form-field>
-            <button mat-flat-button type="button" [disabled]="!selectedSupportId" (click)="assignTicket()">تخصیص درخواست</button>
-          </div>
-        </section>
-      }
+      <div class="detail-layout">
+        <main class="detail-main">
+          <section class="description-panel">
+            <h2><span class="material-icons" aria-hidden="true">description</span>شرح درخواست</h2>
+            <p>{{ ticket.description }}</p>
+          </section>
 
-      <section class="info-grid" aria-label="اطلاعات درخواست">
-        <div><span>درخواست‌دهنده</span><strong>{{ ticket.requesterName }}</strong></div>
-        <div><span>کارشناس مسئول</span><strong>{{ assignedName() }}</strong></div>
-        <div><span>اولویت</span><strong [class]="'priority-' + ticket.priority">{{ priorityName(ticket.priority) }}</strong></div>
-        <div><span>آخرین به‌روزرسانی</span><strong>{{ ticket.updatedAt | date:"yyyy/MM/dd - HH:mm" }}</strong></div>
-      </section>
+          <section class="conversation-panel">
+            <div class="section-heading">
+              <h2><span class="material-icons" aria-hidden="true">forum</span>گفت‌وگو</h2>
+              <span>{{ messages.length }} پیام</span>
+            </div>
 
-      <section class="description-panel">
-        <h2>شرح درخواست</h2>
-        <p>{{ ticket.description }}</p>
-      </section>
+            <div class="message-list">
+              @for (message of messages; track message.id) {
+                <article class="message" [class.own-message]="message.senderUserId === userService.currentUser?.id">
+                  <div class="message-heading"><strong>{{ message.senderName }}</strong><time>{{ message.createdAt | date:"yyyy/MM/dd - HH:mm" }}</time></div>
+                  <p>{{ message.text }}</p>
+                </article>
+              } @empty {
+                <p class="empty-messages">پیامی برای این درخواست ثبت نشده است.</p>
+              }
+            </div>
 
-      @if (canEditTicket) {
-        <section class="manage-panel">
-          <div>
-            <h2>مدیریت رسیدگی</h2>
-            <p>وضعیت یا اولویت را پس از بررسی به‌روزرسانی کنید.</p>
-          </div>
-          <form [formGroup]="form" (ngSubmit)="saveChanges()">
-            <mat-form-field appearance="outline">
-              <mat-label>وضعیت</mat-label>
-              <mat-select formControlName="status">
-                <mat-option value="open">باز</mat-option>
-                <mat-option value="in-progress">در حال رسیدگی</mat-option>
-                <mat-option value="waiting-for-user">منتظر پاسخ کارمند</mat-option>
-                <mat-option value="closed">حل‌شده</mat-option>
-              </mat-select>
-            </mat-form-field>
-            <mat-form-field appearance="outline">
-              <mat-label>اولویت</mat-label>
-              <mat-select formControlName="priority">
-                <mat-option value="low">پایین</mat-option>
-                <mat-option value="medium">متوسط</mat-option>
-                <mat-option value="high">بالا</mat-option>
-              </mat-select>
-            </mat-form-field>
-            <button mat-flat-button type="submit">ذخیرهٔ تغییرات</button>
-          </form>
-        </section>
-      }
+            @if (canReply) {
+              <form class="message-form" [formGroup]="messageForm" (ngSubmit)="sendMessage()">
+                <mat-form-field appearance="outline">
+                  <mat-label>پیام شما</mat-label>
+                  <textarea matInput rows="3" formControlName="text" placeholder="پیام را بنویسید"></textarea>
+                </mat-form-field>
+                @if (messageError) { <p class="error-text" role="alert">{{ messageError }}</p> }
+                @if (messageSent) { <p class="success-text" role="status">پیام ارسال شد.</p> }
+                <button mat-flat-button type="submit"><span class="material-icons" aria-hidden="true">send</span>ارسال پیام</button>
+              </form>
+            } @else if (userService.currentRole === "employee" && ticket.status !== "waiting-for-user") {
+              <p class="reply-hint">ارسال پاسخ پس از درخواست کارشناس فعال می‌شود.</p>
+            } @else if (userService.currentRole === "support" && !canEditTicket) {
+              <p class="reply-hint">برای پاسخ، ابتدا درخواست را دریافت کنید.</p>
+            }
+          </section>
+        </main>
 
-      <section class="conversation-panel">
-        <div class="section-heading">
-          <div><h2>گفت‌وگو دربارهٔ درخواست</h2><p>پیام‌ها و پاسخ‌های ثبت‌شده</p></div>
-          <span>{{ messages.length }} پیام</span>
-        </div>
+        <aside class="detail-sidebar" aria-label="مشخصات و اقدامات درخواست">
+          <section class="info-panel">
+            <h2>مشخصات</h2>
+            <dl>
+              <div><dt>درخواست‌دهنده</dt><dd>{{ ticket.requesterName }}</dd></div>
+              <div><dt>کارشناس مسئول</dt><dd>{{ assignedName() }}</dd></div>
+              <div><dt>اولویت</dt><dd [class]="'priority-' + ticket.priority">{{ priorityName(ticket.priority) }}</dd></div>
+              <div><dt>آخرین به‌روزرسانی</dt><dd>{{ ticket.updatedAt | date:"yyyy/MM/dd - HH:mm" }}</dd></div>
+            </dl>
+          </section>
 
-        <div class="message-list">
-          @for (message of messages; track message.id) {
-            <article class="message" [class.own-message]="message.senderUserId === userService.currentUser?.id">
-              <div class="message-heading"><strong>{{ message.senderName }}</strong><span>{{ message.createdAt | date:"yyyy/MM/dd - HH:mm" }}</span></div>
-              <p>{{ message.text }}</p>
-            </article>
-          } @empty {
-            <p class="empty-messages">پیامی برای این درخواست ثبت نشده است.</p>
+          @if (userService.currentRole === "manager" && ticket.status !== "closed") {
+            <section class="assignment-panel">
+              <h2>تخصیص کارشناس</h2>
+              <p>مسئول فعلی: <strong>{{ assignedName() }}</strong></p>
+              <mat-form-field appearance="outline">
+                <mat-label>کارشناس پشتیبانی</mat-label>
+                <mat-select [value]="selectedSupportId" (selectionChange)="selectedSupportId = $event.value">
+                  @for (agent of supportAgents; track agent.id) {
+                    <mat-option [value]="agent.id">{{ agent.fullName }}</mat-option>
+                  }
+                </mat-select>
+              </mat-form-field>
+              <button mat-flat-button type="button" [disabled]="!selectedSupportId" (click)="assignTicket()">تخصیص درخواست</button>
+            </section>
           }
-        </div>
 
-        @if (canReply) {
-          <form class="message-form" [formGroup]="messageForm" (ngSubmit)="sendMessage()">
-            <mat-form-field appearance="outline">
-              <mat-label>پیام شما</mat-label>
-              <textarea matInput rows="3" formControlName="text" placeholder="پاسخ یا توضیح خود را بنویسید"></textarea>
-            </mat-form-field>
-            @if (messageError) { <p class="error-text" role="alert">{{ messageError }}</p> }
-            @if (messageSent) { <p class="success-text" role="status">پیام ارسال شد.</p> }
-            <button mat-flat-button type="submit">ارسال پیام</button>
-          </form>
-        } @else if (userService.currentRole === "employee" && ticket.status !== "waiting-for-user") {
-          <p class="reply-hint">وقتی کارشناس برای دریافت اطلاعات بیشتر درخواست پاسخ کند، امکان ارسال پیام فعال می‌شود.</p>
-        } @else if (userService.currentRole === "support" && !canEditTicket) {
-          <p class="reply-hint">برای پاسخ‌گویی ابتدا درخواست را دریافت کنید.</p>
-        }
-      </section>
+          @if (canEditTicket) {
+            <section class="manage-panel">
+              <h2>به‌روزرسانی درخواست</h2>
+              <form [formGroup]="form" (ngSubmit)="saveChanges()">
+                <mat-form-field appearance="outline">
+                  <mat-label>وضعیت</mat-label>
+                  <mat-select formControlName="status">
+                    <mat-option value="open">باز</mat-option>
+                    <mat-option value="in-progress">در حال رسیدگی</mat-option>
+                    <mat-option value="waiting-for-user">منتظر پاسخ کارمند</mat-option>
+                    <mat-option value="closed">حل‌شده</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <mat-form-field appearance="outline">
+                  <mat-label>اولویت</mat-label>
+                  <mat-select formControlName="priority">
+                    <mat-option value="low">پایین</mat-option>
+                    <mat-option value="medium">متوسط</mat-option>
+                    <mat-option value="high">بالا</mat-option>
+                  </mat-select>
+                </mat-form-field>
+                <button mat-flat-button type="submit">ذخیرهٔ تغییرات</button>
+              </form>
+            </section>
+          }
+        </aside>
+      </div>
     </article>
   } @else {
     <section class="not-found-card">
+      <span class="material-icons" aria-hidden="true">confirmation_number</span>
       <h1>درخواست پیدا نشد</h1>
-      <p>این درخواست وجود ندارد یا در محدودهٔ دسترسی حساب شما نیست.</p>
+      <p>این درخواست وجود ندارد یا به آن دسترسی ندارید.</p>
       <a mat-flat-button routerLink="/tickets">بازگشت به فهرست درخواست‌ها</a>
     </section>
   }

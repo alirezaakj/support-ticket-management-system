@@ -1,13 +1,15 @@
 import { Component, inject } from "@angular/core";
+import { DatePipe } from "@angular/common";
 import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { TicketService } from "../../../tickets/services/ticket-service";
 import { UserRoleService } from "../../../auth/services/user-role-service";
+import { TicketStatus } from "../../../tickets/models/ticket-model";
 
 @Component({
   selector: "app-dashboard-page",
   standalone: true,
-  imports: [RouterLink, MatButtonModule],
+  imports: [DatePipe, RouterLink, MatButtonModule],
   templateUrl: "./dashboard-page.html",
   styleUrl: "./dashboard-page.css",
 })
@@ -34,6 +36,19 @@ export class DashboardPage {
       case "support": return "میز کار کارشناس";
       default: return "درخواست‌های من";
     }
+  }
+
+  ticketUrl(id: number): string {
+    return `/tickets/${id}`;
+  }
+
+  statusName(status: TicketStatus): string {
+    return {
+      open: "باز",
+      "in-progress": "در حال رسیدگی",
+      "waiting-for-user": "منتظر پاسخ",
+      closed: "حل‌شده",
+    }[status];
   }
 
 }

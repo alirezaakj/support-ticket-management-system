@@ -1,34 +1,45 @@
 <section class="tickets-page" dir="rtl">
   <header class="page-heading">
-    <h1>فهرست درخواست‌های پشتیبانی</h1>
+    <div class="page-heading-copy">
+      <span class="section-kicker">پشتیبانی / درخواست‌ها</span>
+      <h1>{{ pageTitle }}</h1>
+    </div>
     @if (userRoleService.currentRole === "employee") {
-      <a mat-flat-button routerLink="/tickets/new"><span class="material-icons" aria-hidden="true">add</span> ثبت درخواست جدید</a>
+      <a mat-flat-button routerLink="/tickets/new"><span class="material-icons" aria-hidden="true">add</span>ثبت درخواست</a>
     }
   </header>
 
-  <section class="filters-panel" aria-label="فیلتر درخواست‌ها">
-    @if (userRoleService.currentRole === "support") {
-      <div class="assignment-tabs" role="group" aria-label="محدودهٔ درخواست‌ها">
-        <button type="button" [class.selected]="assignmentFilter === 'all'" (click)="setAssignmentFilter('all')">همهٔ درخواست‌ها</button>
-        <button type="button" [class.selected]="assignmentFilter === 'mine'" (click)="setAssignmentFilter('mine')">تخصیص‌یافته به من</button>
-        <button type="button" [class.selected]="assignmentFilter === 'unassigned'" (click)="setAssignmentFilter('unassigned')">بدون کارشناس</button>
-      </div>
-    } @else if (userRoleService.currentRole === "manager") {
-      <div class="assignment-tabs" role="group" aria-label="محدودهٔ تخصیص درخواست‌ها">
-        <button type="button" [class.selected]="assignmentFilter === 'all'" (click)="setAssignmentFilter('all')">همهٔ درخواست‌ها</button>
-        <button type="button" [class.selected]="assignmentFilter === 'assigned'" (click)="setAssignmentFilter('assigned')">تخصیص‌یافته</button>
-        <button type="button" [class.selected]="assignmentFilter === 'unassigned'" (click)="setAssignmentFilter('unassigned')">بدون کارشناس</button>
-      </div>
-    }
+  <section class="filter-panel" aria-label="فیلتر درخواست‌ها">
+    <div class="filter-navigation">
+      @if (userRoleService.currentRole === "support") {
+        <div class="assignment-tabs" role="group" aria-label="محدودهٔ درخواست‌ها">
+          <button type="button" [class.selected]="assignmentFilter === 'all'" (click)="setAssignmentFilter('all')">همه</button>
+          <button type="button" [class.selected]="assignmentFilter === 'mine'" (click)="setAssignmentFilter('mine')">تخصیص‌یافته به من</button>
+          <button type="button" [class.selected]="assignmentFilter === 'unassigned'" (click)="setAssignmentFilter('unassigned')">بدون کارشناس</button>
+        </div>
+      } @else if (userRoleService.currentRole === "manager") {
+        <div class="assignment-tabs" role="group" aria-label="محدودهٔ تخصیص درخواست‌ها">
+          <button type="button" [class.selected]="assignmentFilter === 'all'" (click)="setAssignmentFilter('all')">همه</button>
+          <button type="button" [class.selected]="assignmentFilter === 'assigned'" (click)="setAssignmentFilter('assigned')">تخصیص‌یافته</button>
+          <button type="button" [class.selected]="assignmentFilter === 'unassigned'" (click)="setAssignmentFilter('unassigned')">بدون کارشناس</button>
+        </div>
+      }
 
-    <div class="filter-row">
       <div class="status-tabs" role="group" aria-label="فیلتر بر اساس وضعیت">
         @for (option of statusOptions; track option.value) {
           <button type="button" [class.selected]="statusFilter === option.value" (click)="setStatusFilter(option.value)">{{ option.label }}</button>
         }
       </div>
+    </div>
+
+    <div class="filter-controls">
+      <mat-form-field appearance="outline" class="search-filter">
+        <mat-label>جست‌وجو در درخواست‌ها</mat-label>
+        <input matInput [value]="search" (input)="setSearch($any($event.target).value)" />
+        <span matPrefix class="material-icons search-icon" aria-hidden="true">search</span>
+      </mat-form-field>
       <mat-form-field appearance="outline" class="priority-filter">
-        <mat-label>فیلتر بر اساس اولویت</mat-label>
+        <mat-label>اولویت</mat-label>
         <mat-select [value]="priorityFilter" (selectionChange)="setPriorityFilter($event.value)">
           <mat-option value="all">همهٔ اولویت‌ها</mat-option>
           <mat-option value="high">اولویت بالا</mat-option>
@@ -37,36 +48,33 @@
         </mat-select>
       </mat-form-field>
     </div>
-    <mat-form-field appearance="outline" class="search-filter">
-      <mat-label>جست‌وجو در درخواست‌ها</mat-label>
-      <input matInput [value]="search" (input)="setSearch($any($event.target).value)" />
-    </mat-form-field>
   </section>
 
   <div class="results-heading"><h2>درخواست‌ها</h2><span>{{ filteredTickets.length }} مورد</span></div>
 
   @if (filteredTickets.length > 0) {
-    <section class="ticket-grid" aria-label="کارت‌های درخواست">
+    <section class="ticket-grid" aria-label="فهرست درخواست‌ها">
       @for (ticket of filteredTickets; track ticket.id) {
         <mat-card class="ticket-card" appearance="outlined">
           <mat-card-content>
             <div class="card-topline">
               <span class="status-badge" [class]="statusClass(ticket.status)">{{ statusLabel(ticket.status) }}</span>
-              <span class="ticket-number">شمارهٔ {{ ticket.id }}</span>
+              <span class="ticket-number">#{{ ticket.id }}</span>
             </div>
             <h3>{{ ticket.title }}</h3>
-            <div class="ticket-info">
+            <p class="ticket-description">{{ ticket.description }}</p>
+            <div class="ticket-meta">
+              <span class="priority-mark" [class]="'priority-' + ticket.priority"><span class="material-icons" aria-hidden="true">flag</span>{{ priorityLabel(ticket.priority) }}</span>
               @if (userRoleService.currentRole !== "employee") {
-                <p><strong>درخواست‌دهنده:</strong> {{ ticket.requesterName }}</p>
-              }
-              <p><strong>اولویت:</strong> <span class="priority" [class]="'priority-' + ticket.priority">{{ priorityLabel(ticket.priority) }}</span></p>
-              <p><strong>تاریخ ثبت:</strong> {{ ticket.createdAt | date:"yyyy/MM/dd" }}</p>
-              @if (userRoleService.currentRole !== "employee") {
-                <p><strong>کارشناس:</strong> {{ assignedName(ticket) }}</p>
+                <span class="requester-name"><span class="material-icons" aria-hidden="true">person</span>{{ ticket.requesterName }}</span>
               }
             </div>
           </mat-card-content>
           <mat-card-actions>
+            <span class="ticket-date"><span class="material-icons" aria-hidden="true">calendar_today</span>{{ ticket.createdAt | date:"yyyy/MM/dd" }}</span>
+            @if (userRoleService.currentRole !== "employee") {
+              <span class="assigned-name">{{ assignedName(ticket) }}</span>
+            }
             <a mat-button [routerLink]="ticketUrl(ticket.id)" [attr.aria-label]="'جزئیات درخواست ' + ticket.title">جزئیات <span class="material-icons" aria-hidden="true">arrow_back</span></a>
           </mat-card-actions>
         </mat-card>
@@ -74,10 +82,8 @@
     </section>
   } @else {
     <section class="empty-state">
-      <h3>با فیلترهای انتخاب‌شده، درخواستی پیدا نشد.</h3>
-      @if (userRoleService.currentRole === "employee") {
-        <a mat-flat-button routerLink="/tickets/new">ثبت درخواست جدید</a>
-      }
+      <span class="material-icons" aria-hidden="true">search_off</span>
+      <h3>درخواستی با این فیلترها پیدا نشد.</h3>
     </section>
   }
 </section>

@@ -1,18 +1,19 @@
 :root {
-  --color-primary: #174a7e;
-  --color-secondary: #2563a6;
-  --color-navy: #15324f;
-  --color-primary-hover: #123b65;
-  --color-page: #f4f7fa;
+  --color-primary: #15598f;
+  --color-secondary: #3c83b6;
+  --color-navy: #122f49;
+  --color-primary-hover: #0e456f;
+  --color-primary-soft: #e8f1f8;
+  --color-page: #f2f6f9;
   --color-card: #ffffff;
-  --color-table-header: #dfeaf5;
-  --color-border: #d8e2ec;
-  --color-text: #26384a;
-  --color-text-secondary: #64748b;
-  --color-success: #29805c;
-  --color-warning: #b58429;
-  --color-error: #b44747;
-  --radius-card: 10px;
+  --color-table-header: #e7f0f7;
+  --color-border: #d7e2eb;
+  --color-text: #293d50;
+  --color-text-secondary: #687b8d;
+  --color-success: #267558;
+  --color-warning: #a76b16;
+  --color-error: #b34448;
+  --radius-card: 9px;
 }
 
 html,
@@ -59,13 +60,13 @@ select:focus-visible,
 .mat-mdc-form-field { --mdc-outlined-text-field-container-shape: 7px; }
 .mat-mdc-card { --mdc-elevated-card-container-shape: var(--radius-card); }
 
-.status-open { color: #875a13; background: #fff3dc; }
-.status-in-progress { color: #245c98; background: #e8f0fa; }
-.status-waiting-for-user { color: #6a5386; background: #f1ebf8; }
-.status-closed { color: var(--color-success); background: #e8f4ed; }
+.status-open { color: #9a6416; background: #fff2d9; }
+.status-in-progress { color: #15598f; background: #e6f0f8; }
+.status-waiting-for-user { color: #6b5887; background: #f0ebf6; }
+.status-closed { color: var(--color-success); background: #e5f3ec; }
 .priority-high { color: var(--color-error) !important; }
 .priority-medium { color: var(--color-warning) !important; }
 .priority-low { color: var(--color-success) !important; }
 .back-link { display: inline-flex; margin-bottom: 16px; color: var(--color-primary); text-decoration: none; font-size: 0.86rem; }
 .back-link:hover { text-decoration: underline; }
-.status-badge { display: inline-flex; align-items: center; min-height: 25px; padding: 3px 9px; border-radius: 6px; font-size: 0.72rem; font-weight: 600; }
+.status-badge { display: inline-flex; align-items: center; min-height: 25px; padding: 3px 9px; border-radius: 5px; font-size: 0.71rem; font-weight: 600; white-space: nowrap; }

@@ -1,28 +1,72 @@
 <section class="dashboard-page" dir="rtl">
-  <div class="welcome-panel">
-    <div>
-      <p class="eyebrow">داشبورد</p>
+  <header class="dashboard-header">
+    <div class="dashboard-title">
+      <span class="section-kicker">پشتیبانی / نمای کلی</span>
       <h1>{{ roleTitle }}</h1>
     </div>
-    <div class="welcome-actions">
+    <div class="dashboard-actions">
       @if (userService.currentRole === "employee") {
-        <a mat-flat-button routerLink="/tickets/new">ثبت درخواست جدید</a>
+        <a mat-flat-button routerLink="/tickets/new"><span class="material-icons" aria-hidden="true">add</span>ثبت درخواست</a>
       }
-      <a mat-stroked-button routerLink="/tickets">مشاهدهٔ درخواست‌ها</a>
       @if (userService.currentRole === "manager") {
-        <a mat-button routerLink="/users">مدیریت کاربران</a>
+        <a mat-stroked-button routerLink="/users"><span class="material-icons" aria-hidden="true">groups</span>کاربران</a>
       }
+      <a class="all-tickets-link" routerLink="/tickets">فهرست درخواست‌ها <span class="material-icons" aria-hidden="true">arrow_back</span></a>
     </div>
-  </div>
+  </header>
 
-  <section class="stats-grid" aria-label="آمار درخواست‌ها">
-    <article class="stat-card total"><span>کل درخواست‌ها</span><strong>{{ stats.total }}</strong></article>
-    <article class="stat-card open"><span>درخواست‌های باز</span><strong>{{ stats.open }}</strong></article>
+  <section class="metrics-strip" aria-label="آمار درخواست‌ها">
+    <article class="metric-cell metric-total">
+      <span class="metric-icon"><span class="material-icons" aria-hidden="true">confirmation_number</span></span>
+      <span class="metric-copy"><small>کل درخواست‌ها</small><strong>{{ stats.total }}</strong></span>
+    </article>
+    <article class="metric-cell metric-open">
+      <span class="metric-icon"><span class="material-icons" aria-hidden="true">fiber_new</span></span>
+      <span class="metric-copy"><small>باز</small><strong>{{ stats.open }}</strong></span>
+    </article>
     @if (userService.currentRole === "support") {
-      <article class="stat-card waiting"><span>بدون کارشناس</span><strong>{{ stats.unassigned }}</strong></article>
+      <article class="metric-cell metric-unassigned">
+        <span class="metric-icon"><span class="material-icons" aria-hidden="true">person_search</span></span>
+        <span class="metric-copy"><small>بدون کارشناس</small><strong>{{ stats.unassigned }}</strong></span>
+      </article>
     }
-    <article class="stat-card progress"><span>در حال رسیدگی</span><strong>{{ stats.inProgress }}</strong></article>
-    <article class="stat-card waiting"><span>منتظر پاسخ کارمند</span><strong>{{ stats.waiting }}</strong></article>
-    <article class="stat-card closed"><span>حل‌شده</span><strong>{{ stats.closed }}</strong></article>
+    <article class="metric-cell metric-progress">
+      <span class="metric-icon"><span class="material-icons" aria-hidden="true">autorenew</span></span>
+      <span class="metric-copy"><small>در حال رسیدگی</small><strong>{{ stats.inProgress }}</strong></span>
+    </article>
+    <article class="metric-cell metric-waiting">
+      <span class="metric-icon"><span class="material-icons" aria-hidden="true">schedule</span></span>
+      <span class="metric-copy"><small>منتظر پاسخ</small><strong>{{ stats.waiting }}</strong></span>
+    </article>
+    <article class="metric-cell metric-closed">
+      <span class="metric-icon"><span class="material-icons" aria-hidden="true">task_alt</span></span>
+      <span class="metric-copy"><small>حل‌شده</small><strong>{{ stats.closed }}</strong></span>
+    </article>
+  </section>
+
+  <section class="recent-panel">
+    <header class="recent-heading">
+      <div><h2>آخرین درخواست‌ها</h2><span>{{ tickets.length }} درخواست در دسترس</span></div>
+      <a routerLink="/tickets">مشاهدهٔ همه <span class="material-icons" aria-hidden="true">arrow_back</span></a>
+    </header>
+
+    @if (tickets.length > 0) {
+      <div class="recent-list">
+        @for (ticket of tickets.slice(0, 6); track ticket.id) {
+          <a class="recent-row" [routerLink]="ticketUrl(ticket.id)">
+            <span class="row-number">{{ ticket.id }}</span>
+            <span class="recent-copy">
+              <strong>{{ ticket.title }}</strong>
+              @if (userService.currentRole !== "employee") { <small>{{ ticket.requesterName }}</small> }
+            </span>
+            <span class="status-badge" [class]="'status-' + ticket.status">{{ statusName(ticket.status) }}</span>
+            <time>{{ ticket.updatedAt | date:"yyyy/MM/dd" }}</time>
+            <span class="row-arrow material-icons" aria-hidden="true">chevron_left</span>
+          </a>
+        }
+      </div>
+    } @else {
+      <p class="empty-recent">درخواستی ثبت نشده است.</p>
+    }
   </section>
 </section>
