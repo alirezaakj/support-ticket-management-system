@@ -1,26 +1,29 @@
-<div class="app-shell" dir="rtl">
-  <header class="site-header">
-    <a class="brand" routerLink="/dashboard" aria-label="داشبورد سامانه">
-      <span class="brand-mark" aria-hidden="true"><img src="/images/support-logo.png" alt="" /></span>
-      <span class="brand-copy"><strong>پشتیبان</strong><small>مرکز درخواست سازمان</small></span>
+<div class="app-shell" dir="rtl" [attr.data-role]="userRoleService.currentRole ?? 'employee'">
+  <aside class="app-sidebar" aria-label="ناوبری اصلی">
+    <a class="brand" routerLink="/dashboard" aria-label="داشبورد پشتیبان">
+      <img class="brand-mark" src="/images/support-logo.png" alt="" />
+      <span class="brand-copy"><strong>پشتیبان</strong><small>مدیریت درخواست‌ها</small></span>
     </a>
 
-    <nav class="main-nav" aria-label="ناوبری اصلی">
-      <a routerLink="/dashboard" routerLinkActive="active"><span class="material-icons" aria-hidden="true">space_dashboard</span>داشبورد</a>
-      <a routerLink="/tickets" routerLinkActive="active"><span class="material-icons" aria-hidden="true">confirmation_number</span>درخواست‌ها</a>
+    <div class="sidebar-section-label">فضای کار</div>
+    <nav class="main-nav">
+      <a routerLink="/dashboard" routerLinkActive="active"><span class="material-icons-outlined" aria-hidden="true">space_dashboard</span><span>داشبورد</span></a>
+      <a routerLink="/tickets" routerLinkActive="active"><span class="material-icons-outlined" aria-hidden="true">confirmation_number</span><span>درخواست‌ها</span></a>
       @if (userRoleService.currentRole === "manager") {
-        <a routerLink="/users" routerLinkActive="active"><span class="material-icons" aria-hidden="true">groups</span>کاربران</a>
+        <a routerLink="/users" routerLinkActive="active"><span class="material-icons-outlined" aria-hidden="true">group</span><span>کاربران</span></a>
       }
     </nav>
 
-    <div class="account-area">
-      <span class="account-avatar" aria-hidden="true"><span class="material-icons">person</span></span>
+    <div class="sidebar-account">
+      <span class="account-avatar" aria-hidden="true"><span class="material-icons-outlined">person</span></span>
       <span class="account-copy"><strong>{{ userRoleService.currentUser?.fullName }}</strong><small>{{ roleLabel }}</small></span>
-      <button mat-button type="button" class="logout-button" (click)="logout()" aria-label="خروج از حساب"><span class="material-icons" aria-hidden="true">logout</span><span>خروج</span></button>
+      <button mat-icon-button type="button" class="logout-button" (click)="logout()" aria-label="خروج از حساب" title="خروج">
+        <span class="material-icons-outlined" aria-hidden="true">logout</span>
+      </button>
     </div>
-  </header>
+  </aside>
 
-  <main class="page-container">
-    <router-outlet />
+  <main class="app-main">
+    <div class="page-container"><router-outlet /></div>
   </main>
 </div>
