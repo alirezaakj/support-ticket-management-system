@@ -47,7 +47,7 @@
   background: rgb(255 255 255 / 8%);
 }
 
-.identity-mark .material-icons { font-size: 23px; }
+.identity-mark img { display: block; width: 32px; height: 32px; object-fit: contain; }
 .identity-brand strong,.identity-brand small { display: block; }
 .identity-brand strong { font-size: 0.96rem; font-weight: 700; }
 .identity-brand small { margin-top: 3px; color: #c4d5e2; font-size: 0.7rem; }

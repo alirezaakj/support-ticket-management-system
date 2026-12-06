@@ -4,7 +4,7 @@
 .site-header::before { position: absolute; inset: 0 0 auto; height: 3px; background: var(--color-primary); content: ""; }
 .brand { display: inline-flex; min-width: 0; align-items: center; gap: 10px; color: inherit; text-decoration: none; }
 .brand-mark { display: grid; flex: 0 0 42px; width: 42px; height: 42px; place-items: center; border-radius: 11px 11px 4px 11px; color: #fff; background: var(--color-primary); box-shadow: inset 0 -3px 0 rgb(0 0 0 / 10%); }
-.brand-mark .material-icons { font-size: 23px; }
+.brand-mark img { display: block; width: 31px; height: 31px; object-fit: contain; }
 .brand-copy strong,.brand-copy small,.account-copy strong,.account-copy small { display: block; }
 .brand-copy strong { color: var(--color-navy); font-size: 0.96rem; font-weight: 700; }
 .brand-copy small { margin-top: 2px; color: var(--color-text-secondary); font-size: 0.67rem; }
