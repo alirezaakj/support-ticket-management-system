@@ -1,0 +1,7 @@
+# Identify the project's TypeScript source files explicitly.
+*.ts linguist-language=TypeScript
+
+# Exclude JavaScript files from GitHub's Languages summary.
+*.js -linguist-detectable
+*.mjs -linguist-detectable
+*.cjs -linguist-detectable
