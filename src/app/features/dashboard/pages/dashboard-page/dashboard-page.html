@@ -15,7 +15,7 @@
     </div>
   </header>
 
-  <section class="metrics-strip" aria-label="آمار درخواست‌ها">
+  <section class="metrics-strip" [class.support-metrics]="userService.currentRole === 'support'" aria-label="آمار درخواست‌ها">
     <article class="metric-cell metric-total">
       <span class="metric-icon"><span class="material-icons-outlined" aria-hidden="true">confirmation_number</span></span>
       <span class="metric-copy"><small>کل درخواست‌ها</small><strong>{{ stats.total }}</strong></span>
@@ -58,17 +58,19 @@
               <th scope="col">شماره</th>
               <th scope="col">عنوان درخواست</th>
               @if (userService.currentRole !== "employee") { <th scope="col">درخواست‌دهنده</th> }
+              <th scope="col">اولویت</th>
               <th scope="col">وضعیت</th>
               <th scope="col">آخرین فعالیت</th>
               <th scope="col" aria-label="جزئیات"></th>
             </tr>
           </thead>
           <tbody>
-        @for (ticket of tickets.slice(0, 6); track ticket.id) {
+        @for (ticket of tickets.slice(0, 8); track ticket.id) {
             <tr>
               <td class="ticket-number-cell">#{{ ticket.id }}</td>
               <td class="recent-copy"><strong>{{ ticket.title }}</strong></td>
               @if (userService.currentRole !== "employee") { <td>{{ ticket.requesterName }}</td> }
+              <td><span class="priority-badge" [class]="'priority-' + ticket.priority"><span class="material-icons-outlined" aria-hidden="true">{{ priorityIcon(ticket.priority) }}</span>{{ priorityName(ticket.priority) }}</span></td>
               <td><span class="status-badge" [class]="'status-' + ticket.status">{{ statusName(ticket.status) }}</span></td>
               <td class="recent-date">{{ ticket.updatedAt | date:"yyyy/MM/dd" }}</td>
               <td><a class="row-detail" [routerLink]="ticketUrl(ticket.id)" [attr.aria-label]="'جزئیات ' + ticket.title"><span class="material-icons-outlined" aria-hidden="true">arrow_back</span></a></td>

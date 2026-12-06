@@ -9,6 +9,15 @@
     }
   </header>
 
+  <section class="status-summary" aria-label="شمار درخواست‌ها بر اساس وضعیت">
+    @for (option of statusOptions; track option.value) {
+      <button type="button" [class]="'status-summary-card card-' + option.value + (statusFilter === option.value ? ' selected' : '')" (click)="setStatusFilter(option.value)">
+        <span class="status-card-label">{{ option.label }}</span>
+        <strong>{{ statusCount(option.value) }}</strong>
+      </button>
+    }
+  </section>
+
   <section class="filter-panel" aria-label="فیلتر درخواست‌ها">
     <div class="filter-navigation">
       @if (userRoleService.currentRole === "support") {
@@ -25,11 +34,6 @@
         </div>
       }
 
-      <div class="status-tabs" role="group" aria-label="فیلتر بر اساس وضعیت">
-        @for (option of statusOptions; track option.value) {
-          <button type="button" [class.selected]="statusFilter === option.value" (click)="setStatusFilter(option.value)">{{ option.label }}</button>
-        }
-      </div>
     </div>
 
     <div class="filter-controls">
@@ -82,7 +86,7 @@
                 @if (userRoleService.currentRole !== "employee") {
                   <td data-label="درخواست‌دهنده">{{ ticket.requesterName }}</td>
                 }
-                <td data-label="اولویت"><span class="priority-value" [class]="'priority-' + ticket.priority"><i></i>{{ priorityLabel(ticket.priority) }}</span></td>
+                <td data-label="اولویت"><span class="priority-badge" [class]="'priority-' + ticket.priority"><span class="material-icons-outlined" aria-hidden="true">{{ priorityIcon(ticket.priority) }}</span>{{ priorityLabel(ticket.priority) }}</span></td>
                 @if (userRoleService.currentRole !== "employee") {
                   <td class="assigned-cell" data-label="کارشناس">{{ assignedName(ticket) }}</td>
                 }

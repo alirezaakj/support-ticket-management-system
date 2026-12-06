@@ -1,4 +1,6 @@
-import { Injectable } from "@angular/core";
+import { HttpClient } from "@angular/common/http";
+import { Injectable, inject } from "@angular/core";
+import { Observable, catchError, of } from "rxjs";
 import { AppUser, UserRole } from "../../auth/services/user-role-service";
 import { NewTicket, Ticket, TicketChanges, TicketMessage } from "../models/ticket-model";
 
@@ -25,13 +27,31 @@ const SEED_MESSAGES: TicketMessage[] = [
   { id: 2, ticketId: 1, senderUserId: "support-1", senderName: "تارا محبی", senderRole: "support", text: "درخواست دریافت شد. حساب کاربری در حال ساخت است.", createdAt: new Date("2026-11-23T11:15:00") },
 ];
 
+interface ApiMessage extends Omit<TicketMessage, "createdAt"> {
+  createdAt: Date | string;
+}
+
+interface ApiTicket extends Omit<Ticket, "createdAt" | "updatedAt"> {
+  createdAt: Date | string;
+  updatedAt: Date | string;
+  messages?: ApiMessage[];
+  _id?: string;
+}
+
 @Injectable({ providedIn: "root" })
 export class TicketService {
+  private readonly http = inject(HttpClient);
+  private readonly apiUrl = "http://127.0.0.1:3000/api/tickets";
   private readonly ticketsStorageKey = "support-desk-tickets";
   private readonly messagesStorageKey = "support-desk-messages";
+  private localRevision = 0;
 
   private tickets = this.readTickets();
   private messages = this.readMessages();
+
+  constructor() {
+    this.syncFromApi();
+  }
 
   getAllTick(): Ticket[] {
     return [...this.tickets].sort((a, b) => b.createdAt.getTime() - a.createdAt.getTime());
@@ -63,6 +83,7 @@ export class TicketService {
     };
     this.tickets = [ticket, ...this.tickets];
     this.persistTickets();
+    this.sendApi(this.http.post<ApiTicket>(this.apiUrl, ticket));
     return ticket;
   }
 
@@ -73,6 +94,7 @@ export class TicketService {
     }
     Object.assign(ticket, changes, { updatedAt: new Date() });
     this.persistTickets();
+    this.sendApi(this.http.patch<ApiTicket>(`${this.apiUrl}/${id}`, changes));
     return ticket;
   }
 
@@ -90,14 +112,17 @@ export class TicketService {
   }
 
   unassignTicketsForUser(userId: string): void {
+    const changed: Ticket[] = [];
     this.tickets.forEach(ticket => {
       if (ticket.assignedToUserId === userId && ticket.status !== "closed") {
         ticket.assignedToUserId = null;
         ticket.status = "open";
         ticket.updatedAt = new Date();
+        changed.push(ticket);
       }
     });
     this.persistTickets();
+    changed.forEach(ticket => this.sendApi(this.http.patch<ApiTicket>(`${this.apiUrl}/${ticket.id}`, { assignedToUserId: null, status: "open" })));
   }
 
   getMessages(ticketId: number): TicketMessage[] {
@@ -130,6 +155,7 @@ export class TicketService {
     this.messages = [...this.messages, message];
     this.updateTicket(ticketId, { status: sender.role === "support" ? "waiting-for-user" : "in-progress" });
     this.persistMessages();
+    this.sendApi(this.http.post<ApiMessage>(`${this.apiUrl}/${ticketId}/messages`, message));
     return message;
   }
 
@@ -198,13 +224,50 @@ export class TicketService {
   }
 
   private persistTickets(): void {
+    this.localRevision++;
     if (typeof localStorage !== "undefined") {
       localStorage.setItem(this.ticketsStorageKey, JSON.stringify(this.tickets));
     }
   }
 
   private persistMessages(): void {
+    this.localRevision++;
     if (typeof localStorage !== "undefined") {
+      localStorage.setItem(this.messagesStorageKey, JSON.stringify(this.messages));
+    }
+  }
+
+  private syncFromApi(): void {
+    const revisionAtRequest = this.localRevision;
+    this.http.get<ApiTicket[]>(this.apiUrl).pipe(catchError(() => of(null))).subscribe(remoteTickets => {
+      if (!remoteTickets?.length || this.localRevision !== revisionAtRequest) {
+        return;
+      }
+
+      this.tickets = remoteTickets.map(({ messages: _messages, _id: _mongoId, ...ticket }) => ({
+        ...ticket,
+        createdAt: new Date(String(ticket.createdAt)),
+        updatedAt: new Date(String(ticket.updatedAt)),
+      }));
+      const remoteMessages = remoteTickets.flatMap(ticket => (ticket.messages ?? []).map(message => ({
+        ...message,
+        ticketId: ticket.id,
+        createdAt: new Date(String(message.createdAt)),
+      })));
+      if (remoteMessages.length) {
+        this.messages = remoteMessages;
+      }
+      this.writeLocalState();
+    });
+  }
+
+  private sendApi<T>(request: Observable<T>): void {
+    request.pipe(catchError(() => of(null))).subscribe();
+  }
+
+  private writeLocalState(): void {
+    if (typeof localStorage !== "undefined") {
+      localStorage.setItem(this.ticketsStorageKey, JSON.stringify(this.tickets));
       localStorage.setItem(this.messagesStorageKey, JSON.stringify(this.messages));
     }
   }

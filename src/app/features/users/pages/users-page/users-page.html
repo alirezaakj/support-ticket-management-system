@@ -69,7 +69,7 @@
           <tr>
             <td><strong>{{ user.fullName }}</strong></td>
             <td dir="ltr">{{ user.email }}</td>
-            <td><span class="role-badge" [class.support]="user.role === 'support'">{{ roleLabel(user.role) }}</span></td>
+            <td><span class="role-badge" [class.manager]="user.role === 'manager'" [class.support]="user.role === 'support'" [class.employee]="user.role === 'employee'">{{ roleLabel(user.role) }}</span></td>
             <td>{{ userTicketCount(user) }}</td>
             <td class="actions">
               <button mat-button type="button" (click)="expandedUserId = expandedUserId === user.id ? null : user.id">

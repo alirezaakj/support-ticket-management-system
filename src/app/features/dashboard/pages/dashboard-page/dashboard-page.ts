@@ -4,7 +4,7 @@ import { RouterLink } from "@angular/router";
 import { MatButtonModule } from "@angular/material/button";
 import { TicketService } from "../../../tickets/services/ticket-service";
 import { UserRoleService } from "../../../auth/services/user-role-service";
-import { TicketStatus } from "../../../tickets/models/ticket-model";
+import { TicketPriority, TicketStatus } from "../../../tickets/models/ticket-model";
 
 @Component({
   selector: "app-dashboard-page",
@@ -49,6 +49,14 @@ export class DashboardPage {
       "waiting-for-user": "منتظر پاسخ",
       closed: "حل‌شده",
     }[status];
+  }
+
+  priorityName(priority: TicketPriority): string {
+    return { low: "پایین", medium: "متوسط", high: "بالا" }[priority];
+  }
+
+  priorityIcon(priority: TicketPriority): string {
+    return { low: "south", medium: "flag", high: "keyboard_double_arrow_up" }[priority];
   }
 
 }

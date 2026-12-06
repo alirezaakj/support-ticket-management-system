@@ -77,6 +77,10 @@ export class TicketsPage {
     ];
   }
 
+  statusCount(status: StatusFilter): number {
+    return status === "all" ? this.tickets.length : this.tickets.filter(ticket => ticket.status === status).length;
+  }
+
   ticketUrl(id: number): string {
     return `/tickets/${id}`;
   }
@@ -87,6 +91,10 @@ export class TicketsPage {
 
   priorityLabel(priority: TicketPriority): string {
     return { low: "پایین", medium: "متوسط", high: "بالا" }[priority];
+  }
+
+  priorityIcon(priority: TicketPriority): string {
+    return { low: "south", medium: "flag", high: "keyboard_double_arrow_up" }[priority];
   }
 
   statusClass(status: TicketStatus): string {

@@ -82,6 +82,10 @@ export class TicketDetailPage {
     return { low: "پایین", medium: "متوسط", high: "بالا" }[priority];
   }
 
+  priorityIcon(priority: TicketPriority): string {
+    return { low: "south", medium: "flag", high: "keyboard_double_arrow_up" }[priority];
+  }
+
   assignedName(): string {
     return this.userService.getUserById(this.ticket?.assignedToUserId)?.fullName ?? "تخصیص‌نیافته";
   }
