@@ -106,8 +106,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,
 .priority-low { color: #32864c !important; }
 .priority-badge { display: inline-flex; min-height: 21px; align-items: center; gap: 4px; padding: 2px 7px; border: 1px solid transparent; border-radius: 4px; font-size: 0.65rem; font-weight: 500; line-height: 1.2; white-space: nowrap; }
 .priority-badge .material-icons-outlined { font-size: 14px; }
-.priority-badge.priority-high { border-color: #f5dfc7; color: #ae631e !important; background: #fff5e9; }
-.priority-badge.priority-medium { border-color: #f1e7c7; color: #9c7412 !important; background: #fff9e8; }
+.priority-badge.priority-high { border-color: #f1d2d2; color: #b43e3e !important; background: #fdf0f0; }
+.priority-badge.priority-medium { border-color: #f0dfab; color: #9a6a0a !important; background: #fff6d8; }
 .priority-badge.priority-low { border-color: #d7eddf; color: #32864c !important; background: #edf8f0; }
 .back-link { display: inline-flex; align-items: center; gap: 5px; margin-bottom: 14px; color: var(--color-primary); text-decoration: none; font-size: 0.77rem; }
 .back-link:hover { text-decoration: underline; }
