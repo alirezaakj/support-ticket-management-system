@@ -12,14 +12,21 @@ export interface AppUser {
 export type NewAppUser = Omit<AppUser, "id">;
 
 const DEMO_USERS: AppUser[] = [
-  { id: "manager-1", fullName: "آرمان وزیری", email: "manager@example.com", role: "manager" },
-  { id: "support-1", fullName: "تارا مهران", email: "support@example.com", role: "support" },
-  { id: "support-2", fullName: "آوا شریعتی", email: "agent@example.com", role: "support" },
+  { id: "manager-1", fullName: "سامان صالحی", email: "manager@example.com", role: "manager" },
+  { id: "support-1", fullName: "تارا محبی", email: "support@example.com", role: "support" },
+  { id: "support-2", fullName: "بهنام عسگری", email: "agent@example.com", role: "support" },
   { id: "employee-1", fullName: "سارا غلامی", email: "sara@example.com", role: "employee" },
   { id: "employee-2", fullName: "علی محمدی", email: "ali@example.com", role: "employee" },
   { id: "employee-3", fullName: "مینا کریمی", email: "mina@example.com", role: "employee" },
   { id: "employee-4", fullName: "نگار حسینی", email: "negar@example.com", role: "employee" },
   { id: "employee-5", fullName: "امیر صادقی", email: "amir@example.com", role: "employee" },
+  { id: "employee-6", fullName: "آرمان موسوی", email: "arman.mousavi@example.com", role: "employee" },
+  { id: "employee-7", fullName: "امین نیک‌نژاد", email: "amin.niknejad@example.com", role: "employee" },
+  { id: "employee-8", fullName: "غزاله براتی", email: "ghazaleh.barati@example.com", role: "employee" },
+  { id: "employee-9", fullName: "محمد صفاپور", email: "mohammad.safapour@example.com", role: "employee" },
+  { id: "employee-10", fullName: "نازنین مرادی", email: "nazanin.moradi@example.com", role: "employee" },
+  { id: "employee-11", fullName: "لیلا عباسی", email: "leila.abbasi@example.com", role: "employee" },
+  { id: "employee-12", fullName: "شادی قاسمی", email: "shadi.ghasemi@example.com", role: "employee" },
 ];
 const DEMO_PASSWORDS: Record<string, string> = {
   "manager@example.com": "Manager123",
@@ -30,12 +37,20 @@ const DEMO_PASSWORDS: Record<string, string> = {
   "mina@example.com": "Employee123",
   "negar@example.com": "Employee123",
   "amir@example.com": "Employee123",
+  "arman.mousavi@example.com": "Employee123",
+  "amin.niknejad@example.com": "Employee123",
+  "ghazaleh.barati@example.com": "Employee123",
+  "mohammad.safapour@example.com": "Employee123",
+  "nazanin.moradi@example.com": "Employee123",
+  "leila.abbasi@example.com": "Employee123",
+  "shadi.ghasemi@example.com": "Employee123",
 };
 const NEW_USER_PASSWORD = "Welcome123!";
 
 @Injectable({ providedIn: "root" })
 export class UserRoleService {
   private readonly usersStorageKey = "support-desk-users";
+  private readonly usersSeedVersionKey = "support-desk-users-seed-version";
   private readonly sessionStorageKey = "support-desk-current-user";
 
   users: AppUser[] = this.readUsers();
@@ -99,13 +114,23 @@ export class UserRoleService {
     const stored = localStorage.getItem(this.usersStorageKey);
     if (!stored) {
       localStorage.setItem(this.usersStorageKey, JSON.stringify(DEMO_USERS));
+      localStorage.setItem(this.usersSeedVersionKey, "2");
       return [...DEMO_USERS];
     }
 
     try {
-      return JSON.parse(stored) as AppUser[];
+      const savedUsers = JSON.parse(stored) as AppUser[];
+      if (localStorage.getItem(this.usersSeedVersionKey) === "2") {
+        return savedUsers;
+      }
+      const seedIds = new Set(DEMO_USERS.map(user => user.id));
+      const users = [...DEMO_USERS, ...savedUsers.filter(user => !seedIds.has(user.id))];
+      localStorage.setItem(this.usersStorageKey, JSON.stringify(users));
+      localStorage.setItem(this.usersSeedVersionKey, "2");
+      return users;
     } catch {
       localStorage.setItem(this.usersStorageKey, JSON.stringify(DEMO_USERS));
+      localStorage.setItem(this.usersSeedVersionKey, "2");
       return [...DEMO_USERS];
     }
   }

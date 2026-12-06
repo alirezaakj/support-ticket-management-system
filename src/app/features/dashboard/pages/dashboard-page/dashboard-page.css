@@ -3,22 +3,15 @@
 .welcome-panel { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding: 18px 20px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); }
 .eyebrow { margin: 0 0 4px; color: var(--color-secondary); font-size: 0.74rem; font-weight: 600; }
 .welcome-panel h1 { margin: 0; color: var(--color-navy); font-size: clamp(1.25rem, 2.5vw, 1.55rem); font-weight: 600; }
-.welcome-panel p:not(.eyebrow) { margin: 5px 0 0; color: var(--color-text-secondary); font-size: 0.8rem; line-height: 1.7; }
 .welcome-actions { display: flex; flex-wrap: wrap; gap: 7px; }
 .welcome-actions a { min-height: 36px; border-radius: 6px; font: inherit; font-size: 0.76rem; }
 .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(155px, 1fr)); gap: 10px; }
 .stat-card { display: grid; align-content: start; gap: 6px; min-height: 108px; padding: 13px 15px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); }
 .stat-card span { color: var(--color-text-secondary); font-size: 0.76rem; }
 .stat-card strong { color: var(--color-navy); font-size: 1.55rem; font-weight: 600; line-height: 1.15; }
-.stat-card small { color: var(--color-text-secondary); font-size: 0.68rem; }
 .stat-card::before { width: 20px; height: 2px; margin-bottom: 1px; background: var(--color-primary); content: ""; }
 .stat-card.open::before { background: var(--color-warning); }
 .stat-card.progress::before { background: var(--color-secondary); }
 .stat-card.waiting::before { background: #80669e; }
 .stat-card.closed::before { background: var(--color-success); }
-.dashboard-bottom { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 15px 19px; border: 1px solid var(--color-border); border-radius: 8px; background: var(--color-card); }
-.dashboard-bottom h2 { margin: 0; color: var(--color-navy); font-size: 0.92rem; font-weight: 600; }
-.dashboard-bottom p:last-child { margin: 4px 0 0; color: var(--color-text-secondary); font-size: 0.77rem; }
-.dashboard-bottom a { flex: 0 0 auto; border-radius: 6px; font: inherit; font-size: 0.76rem; }
-
-@media (max-width: 700px) { .welcome-panel { align-items: flex-start; flex-direction: column; padding: 16px; } .dashboard-bottom { align-items: flex-start; flex-direction: column; padding: 15px; } }
+@media (max-width: 700px) { .welcome-panel { align-items: flex-start; flex-direction: column; padding: 16px; } }

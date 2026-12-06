@@ -1,9 +1,8 @@
 <section class="dashboard-page" dir="rtl">
   <div class="welcome-panel">
     <div>
-      <p class="eyebrow">سلام {{ userService.currentUser?.fullName }}</p>
+      <p class="eyebrow">داشبورد</p>
       <h1>{{ roleTitle }}</h1>
-      <p>{{ description }}</p>
     </div>
     <div class="welcome-actions">
       @if (userService.currentRole === "employee") {
@@ -17,22 +16,13 @@
   </div>
 
   <section class="stats-grid" aria-label="آمار درخواست‌ها">
-    <article class="stat-card total"><span>کل درخواست‌ها</span><strong>{{ stats.total }}</strong><small>در محدودهٔ دسترسی شما</small></article>
-    <article class="stat-card open"><span>درخواست‌های باز</span><strong>{{ stats.open }}</strong><small>در انتظار بررسی</small></article>
+    <article class="stat-card total"><span>کل درخواست‌ها</span><strong>{{ stats.total }}</strong></article>
+    <article class="stat-card open"><span>درخواست‌های باز</span><strong>{{ stats.open }}</strong></article>
     @if (userService.currentRole === "support") {
-      <article class="stat-card waiting"><span>آمادهٔ دریافت</span><strong>{{ stats.unassigned }}</strong><small>در انتظار پذیرش کارشناس</small></article>
+      <article class="stat-card waiting"><span>بدون کارشناس</span><strong>{{ stats.unassigned }}</strong></article>
     }
-    <article class="stat-card progress"><span>در حال رسیدگی</span><strong>{{ stats.inProgress }}</strong><small>در جریان پیگیری</small></article>
-    <article class="stat-card waiting"><span>منتظر پاسخ کارمند</span><strong>{{ stats.waiting }}</strong><small>نیازمند اطلاعات بیشتر</small></article>
-    <article class="stat-card closed"><span>حل‌شده و بسته</span><strong>{{ stats.closed }}</strong><small>رسیدگی پایان‌یافته</small></article>
-  </section>
-
-  <section class="dashboard-bottom">
-    <div>
-      <p class="eyebrow">شروع سریع</p>
-      <h2>از اینجا ادامه بده</h2>
-      <p>برای مشاهدهٔ جزئیات، فیلتر یا پیگیری یک درخواست وارد فهرست شوید.</p>
-    </div>
-    <a mat-flat-button routerLink="/tickets">رفتن به فهرست درخواست‌ها</a>
+    <article class="stat-card progress"><span>در حال رسیدگی</span><strong>{{ stats.inProgress }}</strong></article>
+    <article class="stat-card waiting"><span>منتظر پاسخ کارمند</span><strong>{{ stats.waiting }}</strong></article>
+    <article class="stat-card closed"><span>حل‌شده</span><strong>{{ stats.closed }}</strong></article>
   </section>
 </section>

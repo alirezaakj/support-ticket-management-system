@@ -74,8 +74,7 @@
     </section>
   } @else {
     <section class="empty-state">
-      <h3>درخواستی برای نمایش وجود ندارد.</h3>
-      <p>فیلترها را تغییر بده یا یک درخواست تازه ثبت کن.</p>
+      <h3>با فیلترهای انتخاب‌شده، درخواستی پیدا نشد.</h3>
       @if (userRoleService.currentRole === "employee") {
         <a mat-flat-button routerLink="/tickets/new">ثبت درخواست جدید</a>
       }

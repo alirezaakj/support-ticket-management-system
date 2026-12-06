@@ -36,11 +36,4 @@ export class DashboardPage {
     }
   }
 
-  get description(): string {
-    switch (this.userService.currentRole) {
-      case "manager": return "وضعیت درخواست‌ها و روند رسیدگی تیم را دنبال کنید.";
-      case "support": return "درخواست‌های تخصیص‌یافته و آمادهٔ رسیدگی را مدیریت کنید.";
-      default: return "درخواست‌های ثبت‌شده و وضعیت رسیدگی آن‌ها را دنبال کنید.";
-    }
-  }
 }

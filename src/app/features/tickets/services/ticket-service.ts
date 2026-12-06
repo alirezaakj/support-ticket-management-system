@@ -6,23 +6,23 @@ const SEED_TICKETS: Ticket[] = [
   { id: 1, title: "درخواست ساخت حساب کاربری", description: "برای کارمند جدید واحد فروش حساب کاربری ایجاد شود.", requesterName: "سارا غلامی", createdByUserId: "employee-1", assignedToUserId: "support-1", status: "in-progress", priority: "medium", createdAt: new Date("2026-11-22"), updatedAt: new Date("2026-11-23") },
   { id: 2, title: "مشکل ورود به سامانه", description: "رمز عبور من پذیرفته نمی‌شود و امکان ورود ندارم.", requesterName: "علی محمدی", createdByUserId: "employee-2", assignedToUserId: null, status: "open", priority: "high", createdAt: new Date("2026-11-23"), updatedAt: new Date("2026-11-23") },
   { id: 3, title: "درخواست دورکاری", description: "برای انجام وظایفم از خارج شرکت به دسترسی امن نیاز دارم.", requesterName: "مینا کریمی", createdByUserId: "employee-3", assignedToUserId: "support-2", status: "waiting-for-user", priority: "medium", createdAt: new Date("2026-11-24"), updatedAt: new Date("2026-11-25") },
-  { id: 4, title: "مسدود شدن حساب کاربری", description: "پس از چند بار وارد کردن رمز اشتباه، حسابم مسدود شده است.", requesterName: "سارا غلامی", createdByUserId: "employee-1", assignedToUserId: null, status: "open", priority: "high", createdAt: new Date("2026-11-25"), updatedAt: new Date("2026-11-25") },
+  { id: 4, title: "مسدود شدن حساب کاربری", description: "پس از چند بار وارد کردن رمز اشتباه، حسابم مسدود شده است.", requesterName: "آرمان موسوی", createdByUserId: "employee-6", assignedToUserId: null, status: "open", priority: "high", createdAt: new Date("2026-11-25"), updatedAt: new Date("2026-11-25") },
   { id: 5, title: "افزایش فضای ذخیره‌سازی فایل", description: "فضای ذخیره‌سازی فایل‌های کاری برای تکمیل پروژه کافی نیست.", requesterName: "نگار حسینی", createdByUserId: "employee-4", assignedToUserId: "support-1", status: "closed", priority: "low", createdAt: new Date("2026-11-26"), updatedAt: new Date("2026-11-28") },
   { id: 6, title: "درخواست دسترسی به ابزار هوش مصنوعی", description: "برای بهبود کیفیت و سرعت کار به دسترسی سازمانی نیاز دارم.", requesterName: "امیر صادقی", createdByUserId: "employee-5", assignedToUserId: "support-2", status: "in-progress", priority: "medium", createdAt: new Date("2026-11-27"), updatedAt: new Date("2026-11-29") },
-  { id: 7, title: "درخواست خرید لایسنس نرم‌افزار", description: "برای پروژهٔ جدید به لایسنس ابزار طراحی نیاز داریم.", requesterName: "علی محمدی", createdByUserId: "employee-2", assignedToUserId: null, status: "open", priority: "low", createdAt: new Date("2026-11-28"), updatedAt: new Date("2026-11-28") },
-  { id: 8, title: "عدم دسترسی به سامانه مالی", description: "امکان مشاهده و ثبت فاکتورها برای حساب من وجود ندارد.", requesterName: "مینا کریمی", createdByUserId: "employee-3", assignedToUserId: "support-1", status: "in-progress", priority: "high", createdAt: new Date("2026-11-29"), updatedAt: new Date("2026-12-01") },
-  { id: 9, title: "درخواست انتقال به بخش دیگر", description: "درخواست پیوستن به تیم توسعهٔ بک‌اند را دارم.", requesterName: "نگار حسینی", createdByUserId: "employee-4", assignedToUserId: "support-2", status: "closed", priority: "low", createdAt: new Date("2026-11-30"), updatedAt: new Date("2026-12-02") },
-  { id: 10, title: "مفقود شدن لپ‌تاپ شرکت", description: "لپ‌تاپ در مسیر بازگشت از مأموریت کاری مفقود شده و اطلاعات کاری روی آن بوده است.", requesterName: "امیر صادقی", createdByUserId: "employee-5", assignedToUserId: null, status: "open", priority: "high", createdAt: new Date("2026-12-01"), updatedAt: new Date("2026-12-01") },
-  { id: 11, title: "تغییر سطح دسترسی کاربر", description: "به دلیل تغییر سمت سازمانی به سطح دسترسی جدید نیاز دارم.", requesterName: "سارا غلامی", createdByUserId: "employee-1", assignedToUserId: "support-1", status: "closed", priority: "medium", createdAt: new Date("2026-12-02"), updatedAt: new Date("2026-12-04") },
-  { id: 12, title: "درخواست آموزش نرم‌افزار", description: "برای کار با سامانهٔ مدیریت پروژه به راهنمایی نیاز دارم.", requesterName: "علی محمدی", createdByUserId: "employee-2", assignedToUserId: null, status: "open", priority: "low", createdAt: new Date("2026-12-03"), updatedAt: new Date("2026-12-03") },
-  { id: 13, title: "اختلال در سامانهٔ ثبت سفارش", description: "سفارش‌های مشتریان در سامانه ذخیره نمی‌شوند.", requesterName: "مینا کریمی", createdByUserId: "employee-3", assignedToUserId: "support-2", status: "in-progress", priority: "high", createdAt: new Date("2026-12-04"), updatedAt: new Date("2026-12-05") },
-  { id: 14, title: "درخواست ایجاد گروه کاری", description: "برای هماهنگی اعضای تیم بازاریابی به یک فضای گفت‌وگوی گروهی نیاز داریم.", requesterName: "نگار حسینی", createdByUserId: "employee-4", assignedToUserId: null, status: "open", priority: "medium", createdAt: new Date("2026-12-05"), updatedAt: new Date("2026-12-05") },
-  { id: 15, title: "تجهیز اتاق جلسات", description: "اتاق جلسات به نمایشگر و تجهیزات تماس تصویری نیاز دارد.", requesterName: "امیر صادقی", createdByUserId: "employee-5", assignedToUserId: "support-1", status: "in-progress", priority: "low", createdAt: new Date("2026-12-06"), updatedAt: new Date("2026-12-06") },
+  { id: 7, title: "درخواست خرید لایسنس نرم‌افزار", description: "برای پروژهٔ جدید به لایسنس ابزار طراحی نیاز داریم.", requesterName: "تارا محبی", createdByUserId: "support-1", assignedToUserId: null, status: "open", priority: "low", createdAt: new Date("2026-11-28"), updatedAt: new Date("2026-11-28") },
+  { id: 8, title: "عدم دسترسی به سامانه مالی", description: "امکان مشاهده و ثبت فاکتورها برای حساب من وجود ندارد.", requesterName: "امین نیک‌نژاد", createdByUserId: "employee-7", assignedToUserId: "support-1", status: "in-progress", priority: "high", createdAt: new Date("2026-11-29"), updatedAt: new Date("2026-12-01") },
+  { id: 9, title: "درخواست انتقال به بخش دیگر", description: "درخواست پیوستن به تیم توسعهٔ بک‌اند را دارم.", requesterName: "غزاله براتی", createdByUserId: "employee-8", assignedToUserId: "support-2", status: "closed", priority: "low", createdAt: new Date("2026-11-30"), updatedAt: new Date("2026-12-02") },
+  { id: 10, title: "مفقود شدن لپ‌تاپ شرکت", description: "لپ‌تاپ در مسیر بازگشت از مأموریت کاری مفقود شده و اطلاعات کاری روی آن بوده است.", requesterName: "محمد صفاپور", createdByUserId: "employee-9", assignedToUserId: null, status: "open", priority: "high", createdAt: new Date("2026-12-01"), updatedAt: new Date("2026-12-01") },
+  { id: 11, title: "تغییر سطح دسترسی کاربر", description: "به دلیل تغییر سمت سازمانی به سطح دسترسی جدید نیاز دارم.", requesterName: "نازنین مرادی", createdByUserId: "employee-10", assignedToUserId: "support-1", status: "closed", priority: "medium", createdAt: new Date("2026-12-02"), updatedAt: new Date("2026-12-04") },
+  { id: 12, title: "درخواست آموزش نرم‌افزار", description: "برای کار با سامانهٔ مدیریت پروژه به راهنمایی نیاز دارم.", requesterName: "سامان صالحی", createdByUserId: "manager-1", assignedToUserId: null, status: "open", priority: "low", createdAt: new Date("2026-12-03"), updatedAt: new Date("2026-12-03") },
+  { id: 13, title: "اختلال در سامانهٔ ثبت سفارش", description: "سفارش‌های مشتریان در سامانه ذخیره نمی‌شوند.", requesterName: "لیلا عباسی", createdByUserId: "employee-11", assignedToUserId: "support-2", status: "in-progress", priority: "high", createdAt: new Date("2026-12-04"), updatedAt: new Date("2026-12-05") },
+  { id: 14, title: "درخواست ایجاد گروه کاری", description: "برای هماهنگی اعضای تیم بازاریابی به یک فضای گفت‌وگوی گروهی نیاز داریم.", requesterName: "بهنام عسگری", createdByUserId: "support-2", assignedToUserId: null, status: "open", priority: "medium", createdAt: new Date("2026-12-05"), updatedAt: new Date("2026-12-05") },
+  { id: 15, title: "تجهیز اتاق جلسات", description: "اتاق جلسات به نمایشگر و تجهیزات تماس تصویری نیاز دارد.", requesterName: "شادی قاسمی", createdByUserId: "employee-12", assignedToUserId: "support-1", status: "in-progress", priority: "low", createdAt: new Date("2026-12-06"), updatedAt: new Date("2026-12-06") },
 ];
 
 const SEED_MESSAGES: TicketMessage[] = [
-  { id: 1, ticketId: 3, senderUserId: "support-2", senderName: "آوا شریعتی", senderRole: "support", text: "برای بررسی درخواست دورکاری، لطفاً نام سامانه‌ای را که باید از راه دور به آن دسترسی داشته باشید ارسال کنید.", createdAt: new Date("2026-11-25T09:30:00") },
-  { id: 2, ticketId: 1, senderUserId: "support-1", senderName: "تارا مهران", senderRole: "support", text: "درخواست دریافت شد. حساب کاربری در حال ساخت است.", createdAt: new Date("2026-11-23T11:15:00") },
+  { id: 1, ticketId: 3, senderUserId: "support-2", senderName: "بهنام عسگری", senderRole: "support", text: "برای بررسی درخواست دورکاری، لطفاً نام سامانه‌ای را که باید از راه دور به آن دسترسی داشته باشید ارسال کنید.", createdAt: new Date("2026-11-25T09:30:00") },
+  { id: 2, ticketId: 1, senderUserId: "support-1", senderName: "تارا محبی", senderRole: "support", text: "درخواست دریافت شد. حساب کاربری در حال ساخت است.", createdAt: new Date("2026-11-23T11:15:00") },
 ];
 
 @Injectable({ providedIn: "root" })
@@ -154,7 +154,19 @@ export class TicketService {
       return [...SEED_TICKETS];
     }
     try {
-      return (JSON.parse(stored) as Ticket[]).map(ticket => ({ ...ticket, createdAt: new Date(String(ticket.createdAt)), updatedAt: new Date(String(ticket.updatedAt)) }));
+      const savedTickets = JSON.parse(stored) as Ticket[];
+      const seedById = new Map(SEED_TICKETS.map(ticket => [ticket.id, ticket]));
+      const tickets = savedTickets.map(ticket => {
+        const seed = seedById.get(ticket.id);
+        return {
+          ...ticket,
+          ...(seed ? { requesterName: seed.requesterName, createdByUserId: seed.createdByUserId } : {}),
+          createdAt: new Date(String(ticket.createdAt)),
+          updatedAt: new Date(String(ticket.updatedAt)),
+        };
+      });
+      localStorage.setItem(this.ticketsStorageKey, JSON.stringify(tickets));
+      return tickets;
     } catch {
       localStorage.setItem(this.ticketsStorageKey, JSON.stringify(SEED_TICKETS));
       return [...SEED_TICKETS];
@@ -171,8 +183,15 @@ export class TicketService {
         localStorage.setItem(this.messagesStorageKey, JSON.stringify(SEED_MESSAGES));
         return SEED_MESSAGES.map(message => ({ ...message }));
       }
-      return (JSON.parse(stored) as TicketMessage[])
-        .map(message => ({ ...message, createdAt: new Date(String(message.createdAt)) }));
+      const savedMessages = JSON.parse(stored) as TicketMessage[];
+      const seedById = new Map(SEED_MESSAGES.map(message => [message.id, message]));
+      const messages = savedMessages.map(message => ({
+        ...message,
+        ...(seedById.has(message.id) ? { senderName: seedById.get(message.id)!.senderName } : {}),
+        createdAt: new Date(String(message.createdAt)),
+      }));
+      localStorage.setItem(this.messagesStorageKey, JSON.stringify(messages));
+      return messages;
     } catch {
       return [];
     }
